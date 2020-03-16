@@ -1,0 +1,25 @@
+# Rational:
+The GEOSgcm and GEOSadas source codes have very deep source trees with long names making directory navigation a pain. In addition once you have more than one clone of the model managing these becomes a challenge. In order to help with this we have developed some scripts to assist. 
+# Overview
+The scripts I will describe address several issues. First select which clone when you have multiple checkouts to use, loading the correct modules, and finally setting alias's to the various source directories. They rely on keeping all model clones in one directory.
+# Prerequisite
+This script assumes you have the utility fd. It can be found here:
+/discover/swdev/mathomp4/local-SLES11/bin/fd
+Make sure fd is in your path.
+# Procedure
+Obtaining the following 2 files.
+/home/bmauer/bin/geostagx
+/home/bmauer/g5env.fd
+
+The define an alias in your .tcshrc and make sure geostagx is in your path.
+
+`alias your_alias_name 'geostagx \!* ; source ~/.geostag ; source ~/g5env.fd'`
+
+In the geostagx script you set the the location of your model clones by changing the variable MODELDIR. All model clones must be under this directory in distinct folders. In other words, from $MODELDIR, make a directory with a descriptive name then go in there and clone, so if you have 2 copies of the GCM and one ADAS clone it might look like this:
+$MODELDIR/GCM1/GEOSgcm
+$MODELDIR/GCM2/GEOSgcm
+$MODELDIR/ADAS1/GEOSadas
+
+Once you have have your models in one consistent location, run the alias you made. You should see a list of all the models you have checked out in that location. It will ask you for a number which once you choose will source g5_modules for that model and set a bunch of aliases as defined in g5env.fd; for example if you type "base" it will take you to the top level directory that contains src. Typing "src" takes you to the src directory. Typing "phys" will take you to the physics gridded component. 
+
+
