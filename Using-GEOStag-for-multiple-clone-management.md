@@ -5,6 +5,7 @@ The scripts I will describe address several issues. First select which clone whe
 # Prerequisite
 This script assumes you have the utility fd. It can be found here:
 /discover/swdev/mathomp4/local-SLES11/bin/fd
+
 Make sure fd is in your path.
 # Procedure
 Obtaining the following 2 files.
