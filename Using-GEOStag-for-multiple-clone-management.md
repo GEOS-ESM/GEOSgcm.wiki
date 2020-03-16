@@ -1,7 +1,8 @@
 # Rational:
 The GEOSgcm and GEOSadas source codes have very deep source trees with long names making directory navigation a pain. In addition once you have more than one clone of the model managing these becomes a challenge. In order to help with this we have developed some scripts to assist. 
 # Overview
-The scripts I will describe address several issues. First select which clone when you have multiple checkouts to use, loading the correct modules, and finally setting alias's to the various source directories. They rely on keeping all model clones in one directory.
+The scripts I will describe address several issues. First select which clone when you have multiple checkouts to use, loading the correct modules, and finally setting alias's to the various source directories. They rely on keeping all model clones in one directory. This script can work with the GEOSctm/GEOSadas/GEOSgcm as long as they are in one consistent location.
+
 # Prerequisite
 This script assumes you have the utility fd. It can be found here:
 /discover/swdev/mathomp4/local-SLES11/bin/fd
