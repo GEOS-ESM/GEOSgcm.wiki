@@ -23,6 +23,8 @@ In the geostagx script you set the the location of your model clones by changing
 -$MODELDIR/GCM2/GEOSgcm
 -$MODELDIR/ADAS1/GEOSadas
 
-Once you have have your models in one consistent location, run the alias you made. You should see a list of all the models you have checked out in that location. It will ask you for a number which once you choose will source g5_modules for that model and set a bunch of aliases as defined in g5env.fd; for example if you type "base" it will take you to the top level directory that contains src. Typing "src" takes you to the src directory. Typing "phys" will take you to the physics gridded component. 
+Once you have have your models in one consistent location, run the alias you made which will run geostagx. You should see a numbered list of all the models you have checked out in that location. 
+
+It will ask you for a number. Once chosen will source g5_modules for that model and set a bunch of aliases by sourcing g5env.fd; for example if you type "base" it will take you to the top level directory that contains src. Typing "src" takes you to the src directory. Typing "phys" will take you to the physics gridded component. Just look in the g5env.fd to see all the aliases it defines.
 
 
