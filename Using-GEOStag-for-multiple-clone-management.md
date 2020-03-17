@@ -9,7 +9,7 @@ This script assumes you have the utility fd. It can be found here:
 
 Make sure fd is in your path.
 # Procedure
-Obtaining the following 2 files.
+Copy the following 2 files to your own bin and home directory.
 - /home/bmauer/bin/geostagx
 - /home/bmauer/g5env.fd
 
@@ -17,7 +17,7 @@ The define an alias in your .tcshrc and make sure geostagx is in your path.
 
 `alias your_alias_name 'geostagx \!* ; source ~/.geostag ; source ~/g5env.fd'`
 
-In the geostagx script you set the the location of your model clones by changing the variable MODELDIR. All model clones must be under this directory in distinct folders. In other words, from $MODELDIR, make a directory with a descriptive name then go in there and clone, so if you have 2 copies of the GCM and one ADAS clone it might look like this:
+In the geostagx script you set the the location of your model clones by changing the variable MODELDIR in your copy of geostagx. All model clones must be under this directory in distinct folders. In other words, from $MODELDIR, make a directory with a descriptive name then go in there and clone, so if you have 2 copies of the GCM and one ADAS clone it might look like this:
 
 -$MODELDIR/GCM1/GEOSgcm
 -$MODELDIR/GCM2/GEOSgcm
