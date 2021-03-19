@@ -2,7 +2,7 @@
 Can be found at this [link](https://github.com/GEOS-ESM/GEOSgcm#how-to-build-geos-gcm).
 
 ## How to set up
-- https://github.com/GEOS-ESM/GEOSgcm#run-the-gcm use `gcm_setup`
+- https://github.com/GEOS-ESM/GEOSgcm#run-the-gcm use `gcm_setup`, is same as for the uncoupled model, please see ⬇️ for differences.
 - Note following that are relevant to **coupled model**:
   ```
    ...
