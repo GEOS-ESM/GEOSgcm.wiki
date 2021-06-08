@@ -18,7 +18,7 @@ wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforg
 bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
 mamba install 'nco=4.9.9' 'esmf=8.1.1=*mpi*' netcdf4 scipy
 ```
-Where /path/to/install is where you want to install it which can be under your home directory.
+Where /path/to/install is where you want to install it in a directory you have write access to.
 
 Once you have this we have created some python utilities to convert a GEOS Cubed-Sphere file to a lat-lon gridded file. In brief these utilities automate the following steps:
 
