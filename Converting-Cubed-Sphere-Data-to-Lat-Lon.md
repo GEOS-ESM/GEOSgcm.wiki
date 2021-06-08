@@ -5,8 +5,10 @@ As part of the build of the GEOSgcm fixture the MAPL library is built which cont
 
 # ESMF Regridding tools
 The Cubed-Sphere output can also be regridded using ESMF and the NCO utilities.
+
 If you are at NCCS or NAS these can be found in the baselibs that are part of BASELIBS and can be used without building the GEOSgcm fixture. 
-If you are outside of NCCS the easiest way to obtain these is to use the Mamba python distribution that can installed in user space easily on Linux and can be configured to include NCO and ESMF. To install Mamba Python do the following three steps:
+
+If you are outside of NCCS the easiest way to obtain these is to use the Mamba python distribution that can be easily installed in user space on Linux and can be configured to include NCO and ESMF. To install Mamba Python do the following three steps:
 ```
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
 bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
