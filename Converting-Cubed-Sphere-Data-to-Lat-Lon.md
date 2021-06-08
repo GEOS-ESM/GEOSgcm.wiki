@@ -32,7 +32,7 @@ Once you have this we have created some python utilities to convert a GEOS Cubed
 
 These python utilities can be obtained here by cloning the following repository:
 https://github.com/GMAO-SI-Team/regridding-tools.git
-Once you have cloned this you will find multiple python utilities, but the one you should use is convert_tool.py
+Once you have cloned this you will find multiple python utilities, but the one you should use is convert_tool.py which given an input file will perform the required steps to obtain a lat-lon version of the file.
 
 The tool has the following options:
 
