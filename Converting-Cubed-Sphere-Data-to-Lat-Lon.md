@@ -15,7 +15,15 @@ bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
 mamba install 'nco=4.9.9' 'esmf=8.1.1=*mpi*' netcdf4 scipy
 ```
 Where /path/to/install is where you want to install it which can be under your home directory.
-Once you have this we have created some python utilities to convert a GEOS Cubed-Sphere file to a lat-lon gridded file. In brief these utilities take are of creating the scrip representation of the Cubed-Sphere grid, converting the input file to the scrip format, creating a descriptor for the lat-lon grid, running ESMF_RegridWeightGen, then using the weights to run ncremap, and then finally running ncks to clean up unnecessary variables in the output.
+Once you have this we have created some python utilities to convert a GEOS Cubed-Sphere file to a lat-lon gridded file. In brief these utilities automate the following steps:
+
+* creating the scrip representation of the Cubed-Sphere grid
+* converting the input file to the scrip format
+* creating a descriptor for the lat-lon grid
+* running ESMF_RegridWeightGen to generate the regridding weights
+* using the weights to run ncremap to do the regridding
+* running ncks to clean up unnecessary variables in the output.
+* cleaning up temporary files
 
 These python utilities can be obtained here by cloning the following repository:
 https://github.com/GMAO-SI-Team/regridding-tools.git
