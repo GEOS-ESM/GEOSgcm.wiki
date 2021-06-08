@@ -42,6 +42,6 @@ The tool has the following options:
 * "-j", "--jm_world" The number of latitudinal points in the output lat-lon grid
 * "-d", "--dateline" Either DC or DE, this controls whether the center or edge of the grid is on the dateline
 * "-p", "--pole" Either PC or PE, this controls either the center of the pole point is at the pole or half a delta below the pole
-* "-m", "--method" optional, default bilinear, other option conserve, this is the regrid method used
+* "-m", "--method" optional, default bilinear, other options are conserve, patch, conserve2nd, neareststod, this is the regrid method used by ESMF_RegridWeightGen and information about them can be found in the ESMF documentation.
 * "--grid_dir" optional, specify a path where the cubed-sphere grid descriptor and weights will be generated and stored. If the files are already found will not recompute. Recommended to save time when regridding multiple files. If not found created and then deleted in the current directory
 * "--num_tasks" optional, default 1, if on a platform that allows it (i.e. a compute node as NCCS or NAS) use more than 1 mpi task when generating the weights.
