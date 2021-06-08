@@ -24,9 +24,9 @@ Once you have this we have created some python utilities to convert a GEOS Cubed
 
 * creating the scrip representation of the Cubed-Sphere grid
 * converting the input file to the scrip format
-* creating a descriptor for the lat-lon grid
-* running ESMF_RegridWeightGen to generate the regridding weights
-* using the weights to run ncremap to do the regridding
+* creating a descriptor file for the lat-lon grid
+* running ESMF_RegridWeightGen to generate the regridding weights based on the previous two files
+* using the weights to run ncremap to do the regridding with the converted input file
 * running ncks to clean up unnecessary variables in the output.
 * cleaning up temporary files
 
