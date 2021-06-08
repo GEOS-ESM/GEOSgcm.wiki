@@ -18,8 +18,8 @@ Once you have this we have created some python utilities to convert a GEOS Cubed
 These python utilities can be obtained here by cloning the following repository:
 https://github.com/GMAO-SI-Team/regridding-tools.git
 The main utility is convert_tool.py
-The tool has the following options
-#Arguments to convert_tool.py
+The tool has the following options:
+
 * "-n", "--input_file" The input Cubed-Sphere file
 * "-o", "--output_file" The output lat-lon file name
 * "-i", "--im_world" The number of longitudinal points in the output lat-lon grid
