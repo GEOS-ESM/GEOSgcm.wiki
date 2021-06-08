@@ -22,7 +22,7 @@ Where /path/to/install is where you want to install it in a directory you have w
 
 Once you have this we have created some python utilities to convert a GEOS Cubed-Sphere file to a lat-lon gridded file. In brief these utilities automate the following steps:
 
-* creating the scrip representation of the Cubed-Sphere grid
+* creating the scrip representation of the Cubed-Sphere grid from the input file
 * converting the input file to the scrip format
 * creating a descriptor file for the lat-lon grid
 * running ESMF_RegridWeightGen to generate the regridding weights based on the previous two files
