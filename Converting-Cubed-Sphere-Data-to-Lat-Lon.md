@@ -4,17 +4,28 @@ The GEOSgcm model can output data directly on the Cubed-Sphere grid via the MAPL
 As part of the build of the GEOSgcm fixture the MAPL library is built which contains a utility to convert GEOS Cubed-Sphere data to Lat-Lon. This does require MPI so it must be run on a compute node at NCCS or NAS if you are at those centers. The directions for use can be found here: https://github.com/GEOS-ESM/MAPL/wiki/Regrid_Util.x-User-Guide
 
 # ESMF Regridding tools
-The Cubed-Sphere output can also be regridded using ESMF and the NCO utilities that are part of BASELIBS and can be used without building the GEOSgcm fixture. 
-In order to convert the GEOS cubed-sphere files they must be flattened into a 1D format that ncremap understands. This can be done with the ______.py script that can be obtained here _____. Next you must generate the regridding weights with ESMF_RegridWeightGen. This can be done as follows:
+The Cubed-Sphere output can also be regridded using ESMF and the NCO utilities.
+If you are at NCCS or NAS these can be found in the baselibs that are part of BASELIBS and can be used without building the GEOSgcm fixture. 
+If you are outside of NCCS the easiest way to obtain these is to use the Mamba python distribution that can installed in user space easily on Linux and can be configured to include NCO and ESMF. To install Mamba Python do the following three steps:
 ```
-$BASEDIR/Linux/bin/ESMF_RegridWeightGen -s input_scrip_file.nc4 -d output_ll_grid_descriptor.nc4 -w  weights.nc4 --netCDF4 --check --line_type=greatcircle
-``` 
-Where input_scrip_file.nc4 is a scrip format file describing the cubed-sphere which can be obtained here ______ and the out_ll_grid_descriptor.nc4 is a cf single tile format file describing the output lat-lon grid and can be obtained here ____. If you desire conservative regridding that can be obtained by add -m conserve and deleting the --line_type.
+wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
+bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
+mamba install 'nco=4.9.9' 'esmf=8.1.1=*mpi*' netcdf4 scipy
+``
+Where /path/to/install is where you want to install it which can be under your home directory.
+Once you have this we have created some python utilities to convert a GEOS Cubed-Sphere file to a lat-lon gridded file. In brief these utilities take are of creating the scrip representation of the Cubed-Sphere grid, converting the input file to the scrip format, creating a descriptor for the lat-lon grid, running ESMF_RegridWeightGen, then using the weights to run ncremap, and then finally running ncks to clean up unnecessary variables in the output.
 
-```
-ncremap -i input_file.nc4 -o output_file.nc4 -m weight_file.nc4 --preserve=mean
-```
-Finally there will be a number of extra variables in the file you do not need. Those can be elimianted by running this ncks command:
-```
-ncks -C -x -v lon_bnds,lat_bnds,ncol,gw,area input_file.nc4 output_file.nc4
-```
+These python utilities can be obtained here by cloning the following repository:
+https://github.com/GMAO-SI-Team/regridding-tools.git
+The main utility is convert_tool.py
+The tool has the following options
+#Arguments to convert_tool.py
+* "-n", "--input_file" The input Cubed-Sphere file
+* "-o", "--output_file" The output lat-lon file name
+* "-i", "--im_world" The number of longitudinal points in the output lat-lon grid
+* "-j", "--jm_world" The number of latitudinal points in the output lat-lon grid
+* "-d", "--dateline" Either DC or DE, this controls whether the center or edge of the grid is on the dateline
+* "-p", "--pole" Either PC or PE, this controls either the center of the pole point is at the pole or half a delta below the pole
+* "-m", "--method" optional, default bilinear, other option conserve, this is the regrid method used
+* "--grid_dir" optional, specify a path where the cubed-sphere grid descriptor and weights will be generated and stored. If the files are already found will not recompute. Recommended to save time when regridding multiple files. If not found created and then deleted in the current directory
+* "--num_tasks" optional, default 1, if on a platform that allows it (i.e. a compute node as NCCS or NAS) use more than 1 mpi task when generating the weights.
