@@ -10,6 +10,8 @@ If you are at NCCS or NAS a python with the proper modules installed and the nee
 
 If you have not have checkout of GEOS-5 or do not want to checkout GEOS-5 you can directly use baselibs by checking out the GEOS_env repository that is part of the GEOS-ESM at https://github.com/GEOS-ESM/ESMA_env.git. This will put you on the main branch and there should a g5_modules file there you can source that will load the necessary modules at either NCCS or NAS.
 
+For either of the two methods above you will need to run this on a compute node given the way Baselibs is built.
+
 Finally your can load the Mamba python module at NCCS or NAS (be sure to purge your modules first).
 
 If you are outside of NCCS the easiest way to obtain these is to use the Mamba python distribution that can be easily installed in user space on Linux and can be configured to include NCO and ESMF. To install Mamba Python do the following three steps:
