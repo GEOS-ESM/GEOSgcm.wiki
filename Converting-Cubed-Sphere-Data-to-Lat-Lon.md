@@ -48,4 +48,4 @@ The tool has the following options:
 * `-m`, `--method` _optional_, default `bilinear`, other options are `conserve`, `patch`, `conserve2nd`, `neareststod`, this is the regrid method used by ESMF_RegridWeightGen and information about them can be found in the ESMF documentation.
 * `--grid_dir` _optional_, specify a path where the cubed-sphere grid descriptor and weights will be generated and stored. If the files are already found will not recompute. Recommended to save time when regridding multiple files. If this argument is not present, the files will be created and then deleted in the current directory
 * `--num_tasks` _optional_, default 1, if on a platform that allows it (i.e. a compute node as NCCS or NAS) use more than 1 mpi task when generating the weights.
-* `-v`, `--vars` comma separated list of variables to regrid if you do not with to regrid all of the variables in the input file, no spaces in the list
+* `-v`, `--vars` _optional_, comma separated list of variables to regrid if you do not with to regrid all of the variables in the input file, no spaces in the list
