@@ -23,7 +23,7 @@ mamba install 'nco=4.9.9' 'esmf=8.1.1=*mpi*' netcdf4 scipy
 ```
 Where `/path/to/install` is where you want to install it in a directory you have write access to. Once installed you need to make sure the `bin` directory from the installation is in your path.
 
-Once you have this we have created some python utilities to convert a GEOS Cubed-Sphere file to a lat-lon gridded file. In brief these utilities automate the following steps:
+Once you have the tools, either by installing them yourself or are on a NASA HPC system, we have created some python utilities to convert a GEOS Cubed-Sphere file to a lat-lon gridded file. In brief these utilities automate the following steps:
 
 * creating the scrip representation of the Cubed-Sphere grid from the input file
 * converting the input file to the scrip format
