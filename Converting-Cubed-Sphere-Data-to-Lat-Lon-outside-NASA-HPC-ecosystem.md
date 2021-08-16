@@ -1,4 +1,5 @@
 #Prerequisites
+
 To convert GEOS-IT cubed-sphere data to a lat-lon grid outside of the NASA HPC ecosystems users will need to install a few prerequisites to obtain tools that can regrid the data. The user will need Git and wget installed to clone/download the software. First you must install a python distribution that contains ESMF and NCO. The easiest way to do this is to use the Mamba installer for python. The installer can be obtained and installed in user space (no admin privileges). To install this on Linux, run the following commands in a terminal where /path/to/install is a file path you have write permission for (usually somewhere in your HOME directory):
 ```
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
@@ -30,6 +31,7 @@ This will create a directory named regridding-tools where you will find several 
 * cleaning up temporary files
 
 #Usage
+
 Once you have installed Python and cloned the regridding tools, in the regridding-tools directory you will find a `convert_tool.py` which is the Python script you will use from the command line in a terminal to perform the regridding. It allows the user to give an input file and a target lat-lon grid and will regrid a GEOS-IT Cubed-Sphere file to Lat-Lon. It has the following options:
 
 * `-n`, `--input_file` The input Cubed-Sphere file
