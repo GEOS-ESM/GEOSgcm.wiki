@@ -25,7 +25,7 @@ Finally we recommend that Windows 10 users install Windows Subsystem for Linux (
 Once you have installed this Python distribution, you will need to make sure that the `bin` directory in the installation is in your path.
 
 ### GMAO Regridding Tools
-Next you will need to obtain some small Python scripts maintained by the GEOS-SI team. They can be obtained with the following Git command:
+Next you will need to obtain some small Python scripts maintained by the GMAO-SI team. They can be obtained with the following Git command:
 ```
 git clone https://github.com/GMAO-SI-Team/regridding-tools.git
 ```
