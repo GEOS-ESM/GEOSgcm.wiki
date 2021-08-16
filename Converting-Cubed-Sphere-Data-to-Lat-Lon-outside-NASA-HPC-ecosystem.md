@@ -1,7 +1,9 @@
 ## Prerequisites
-To convert GEOS-IT NetCDF Cubed-Sphere data to a Lat-Lon gridded NetCDF file outside of the NASA HPC ecosystems users will need to install a few prerequisites to obtain tools that can regrid the data. Users will need Git and wget installed to clone/download the software. 
+To convert GEOS-IT NetCDF Cubed-Sphere data to a Lat-Lon gridded NetCDF file outside of the NASA HPC ecosystems users will need to install a few prerequisites to obtain tools that can regrid the data. Users will need Git installed to clone/download the software. Although not required you can use wget as detailed in the instructions below
 ### ESMF/NCO (via Python)
-First you must install a python distribution that contains ESMF (Earth System Modeling Framework) and NCO (NetCDF operators). The easiest way to do this is to use the Mamba installer for python. The installer can be obtained and installed in user space (no admin privileges). To install this on Linux, run the following commands in a terminal where /path/to/install is a file path you have write permission for (usually somewhere in your HOME directory):
+First you must install a python distribution that contains ESMF (Earth System Modeling Framework) and NCO (NetCDF operators). The easiest way to do this is to use the Mamba installer for python. The installer can be obtained and installed in user space (no admin privileges). If you have wget installed on your system you can use that to obtain the installer. If you do not have wget these installer scripts referenced below can be downloaded here: https://github.com/conda-forge/miniforge/releases/latest, just find the one for your distribution as it described below. 
+
+To install this on Linux, run the following commands in a terminal where /path/to/install is a file path you have write permission for (usually somewhere in your HOME directory):
 ```
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
 bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
