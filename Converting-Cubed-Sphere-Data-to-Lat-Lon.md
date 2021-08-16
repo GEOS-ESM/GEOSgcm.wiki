@@ -6,5 +6,5 @@ Users inside the NASA HPC ecosystem (Discover and Pleiades) should use these ins
 https://github.com/GEOS-ESM/GEOSgcm/wiki/Converting-Cubed-Sphere-Data-to-Lat-Lon-inside-NASA-HPC-ecosystem
 
 ## Outside users
-Users without access the NASA HPC ecosystem should use these instructions to regrid GEOS-IT Cubed-Sphere data to Lat-Lon.
+Users without access the NASA HPC ecosystem or who wish to do this on a personal machine should use these instructions to regrid GEOS-IT Cubed-Sphere data to Lat-Lon.
 https://github.com/GEOS-ESM/GEOSgcm/wiki/Converting-Cubed-Sphere-Data-to-Lat-Lon-outside-NASA-HPC-ecosystem.
