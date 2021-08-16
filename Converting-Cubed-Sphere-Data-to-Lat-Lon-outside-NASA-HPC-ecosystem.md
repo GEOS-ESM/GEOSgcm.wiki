@@ -56,6 +56,6 @@ For example, to regrid to a 360x180 PE,DE grid you would run the following comma
 ```
 ./convert_tool.py -n path_to_input_file -o output_file -i 360 -j 180 -d DE -p PE
 ```
-If you intend to regrid multiple files to the same Lat-Lon resolution you should make use of the --grid_dir option. This will store the interpolation weights in the specified directory and will reuse them on subsequent runs if they are found here. When regridding multiple files save and reusing the weights is highly recommended for efficiency as depending on the size of the grids involved computing the interpolation weights could be expensive.
+If you intend to regrid multiple files to the same Lat-Lon resolution you should make use of the --grid_dir option. This will store the interpolation weights in the specified directory and will reuse them on subsequent runs if they are found here. When regridding multiple files saving and reusing the interpolation weights is highly recommended for efficiency as depending on the size of the grids involved computing the interpolation weights could be expensive.
 
 
