@@ -9,7 +9,7 @@ The Cubed-Sphere output can also be regridded using python, ESMF and the NCO uti
 
 If you are at NCCS or NAS a python with the proper modules installed and the needed utilities can be found in several ways. If you have built GEOS, then sourcing `g5_modules` will be sufficient to load a python that will work and get the ESMF and NCO in your path. From there you can run the python utilities described below.
 
-If you do have not have checkout of GEOS or do not want to checkout GEOS, you can directly use Baselibs by checking out the GEOS_env repository that is part of the GEOS-ESM at https://github.com/GEOS-ESM/ESMA_env.git. This will put you on the main branch and there should a `g5_modules` file there you can source that will load the necessary modules at either NCCS or NAS.
+If you do have not have a checkout of GEOS or do not want to checkout GEOS, you can directly use Baselibs by checking out the GEOS_env repository that is part of the GEOS-ESM at https://github.com/GEOS-ESM/ESMA_env.git. This will put you on the main branch and there should a `g5_modules` file there you can source that will load the necessary modules at either NCCS or NAS.
 
 For either of the two methods above you will need to run this on a compute node given the way Baselibs is built.
 
