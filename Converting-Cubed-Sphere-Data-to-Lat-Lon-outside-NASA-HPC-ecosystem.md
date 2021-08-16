@@ -20,7 +20,7 @@ wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforg
 ```
 Then just run the install as in the Linux instructions (obviously use the correct name for the installer you downloaded!). 
 
-Finally we recommend that Windows 10 users install Windows Subsystem for Linux (WSL) and follow the Linux instructions. A description of how to install WSL can be found here https://docs.microsoft.com/en-us/windows/wsl/install-win10. If you are unable to install WSL, there is a Windows installer for Mamba Python that you could use but we have not tested this.
+Finally we recommend that Windows 10 users install Windows Subsystem for Linux (WSL), which will allow them to run a GNU/Linux environment and follow the Linux instructions. A description of how to install WSL can be found here https://docs.microsoft.com/en-us/windows/wsl/install-win10. If you are unable to install WSL, there is a Windows installer for Mamba Python that you could use but we have not tested this.
 
 Once you have installed this Python distribution, you will need to make sure that the `bin` directory in the installation is in your path.
 
