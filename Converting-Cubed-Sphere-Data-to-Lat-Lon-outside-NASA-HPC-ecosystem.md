@@ -1,5 +1,5 @@
 ## Prerequisites
-To convert GEOS-IT cubed-sphere data to a lat-lon grid outside of the NASA HPC ecosystems users will need to install a few prerequisites to obtain tools that can regrid the data. The user will need Git and wget installed to clone/download the software. First you must install a python distribution that contains ESMF and NCO. The easiest way to do this is to use the Mamba installer for python. The installer can be obtained and installed in user space (no admin privileges). To install this on Linux, run the following commands in a terminal where /path/to/install is a file path you have write permission for (usually somewhere in your HOME directory):
+To convert GEOS-IT NetCDF Cubed-Sphere data to a Lat-Lon gridded NetCDF file outside of the NASA HPC ecosystems users will need to install a few prerequisites to obtain tools that can regrid the data. The user will need Git and wget installed to clone/download the software. First you must install a python distribution that contains ESMF (Earth System Modeling Framework) and NCO (NetCDF operators). The easiest way to do this is to use the Mamba installer for python. The installer can be obtained and installed in user space (no admin privileges). To install this on Linux, run the following commands in a terminal where /path/to/install is a file path you have write permission for (usually somewhere in your HOME directory):
 ```
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
 bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
@@ -10,10 +10,11 @@ For Intel based Macs use this wget command:
 ```
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Darwin-x86_64.sh
 ```
-Finally for M1 based Macs use this wget command:
+For M1 based Macs use this wget command:
 ```
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Darwin-arm64.sh
 ```
+Finally we recommend that Windows 10 users install Windows Subsystem for Linux (WSL) and follow the Linux instructions. A description of how to install WSL can be found here https://docs.microsoft.com/en-us/windows/wsl/install-win10.
 Once you have installed this Python distribution, you will need to make sure that the 'bin' directory in the installation is in your path.
 
 Next you will need to obtain some small Python scripts maintained by the GEOS-SI team. They can be obtained with the following Git command:
