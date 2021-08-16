@@ -17,6 +17,7 @@ For M1 based Macs use this wget command:
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Darwin-arm64.sh
 ```
 Finally we recommend that Windows 10 users install Windows Subsystem for Linux (WSL) and follow the Linux instructions. A description of how to install WSL can be found here https://docs.microsoft.com/en-us/windows/wsl/install-win10.
+
 Once you have installed this Python distribution, you will need to make sure that the 'bin' directory in the installation is in your path.
 
 ### GMAO Regridding Tools
