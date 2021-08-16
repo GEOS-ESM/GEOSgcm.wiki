@@ -35,7 +35,7 @@ This will create a directory named regridding-tools where you will find several 
 * cleaning up temporary files
 
 ## Usage
-Once you have installed Python and cloned the regridding tools, in the regridding-tools directory you will find a `convert_tool.py` which is the Python script you will use from the command line in a terminal to perform the regridding. It allows the user to give an input file and a target lat-lon grid and will regrid a GEOS-IT Cubed-Sphere file to Lat-Lon. It has the following options:
+Once you have installed Python and cloned the regridding tools, in the regridding-tools directory you will find a `convert_tool.py` which is the Python script you will use from the command line in a terminal to perform the regridding. It allows the user to give an input file and a target lat-lon grid and will regrid a GEOS-IT Cubed-Sphere file to Lat-Lon. The `convert_tool.py` script must be run with the Python you installed as part of the prerequisites and don't forget to make sure it is in your path! The `regridding_too.py` script has the following options:
 
 * `-n`, `--input_file` The input Cubed-Sphere file
 * `-o`, `--output_file` The output lat-lon file name
