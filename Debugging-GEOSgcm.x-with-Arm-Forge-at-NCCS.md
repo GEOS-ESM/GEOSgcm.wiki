@@ -1,5 +1,5 @@
 # Overview
-This describes how to debug GEOS5 on NCCS systems (Discover) using the Arm Forge debugger (formerly Allinia DDT).
+This describes how to debug GEOS5 on NCCS systems (Discover) using the Arm Forge debugger (formerly Allinia DDT) and the remote client.
 
 ## Prerequisites
 This requires a build of GEOS built with the debug cmake options. See the GEOS5 build instructions for this.
