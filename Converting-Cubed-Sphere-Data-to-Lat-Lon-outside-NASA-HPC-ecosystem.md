@@ -14,7 +14,7 @@ To install this on Linux, run the following commands in a terminal where /path/t
 ```
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
 bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
-mamba install 'nco=4.9.9' 'esmf=8.1.1=*mpi*' netcdf4 scipy
+/path/to/install/bin/mamba install 'nco=4.9.9' 'esmf=8.1.1=*mpi*' netcdf4 scipy
 ```
 This can also be installed on Mac OS for both Intel and the new M1 based processors from a terminal window.
 For Intel based Macs use this wget command:
