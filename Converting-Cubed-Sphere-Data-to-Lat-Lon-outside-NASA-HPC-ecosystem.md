@@ -16,7 +16,7 @@ wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforg
 bash Mambaforge-Linux-x86_64.sh -b -p /path/to/install
 /path/to/install/bin/mamba install 'nco=5.0.1' 'esmf=8.2.0=*mpi*' netcdf4 scipy
 ```
-or if you want you need ESMpy
+or if you want/need ESMpy
 ```
 path/to/install/bin/mamba install 'nco=5.0.1' 'esmf=8.2.0=*mpi*' netcdf4 scipy ESMPy mpi4py
 ```
