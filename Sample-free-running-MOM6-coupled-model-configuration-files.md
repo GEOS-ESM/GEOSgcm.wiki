@@ -905,7 +905,7 @@ In following the ocean is starting from _rest_ (e.g., climatology), because `inp
 
 # `MOM_override`
 
-Set of overrides to MOM6
+Set of overrides to MOM6 configuration (set via `MOM_input`)
 
 ```
 ! Blank file in which we can put "overrides" for parameters
