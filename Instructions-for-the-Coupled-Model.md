@@ -65,10 +65,18 @@ all went okay!
    ...
    ```
 
-- If the horizontal and/or vertical resolutions are not the default values, it is the user's _burden_ to provide all other files and resources for a _functional_ model run. Available resolutions are:
+### Note:
+- If the horizontal and/or vertical resolutions are not the default values, it is the user's _burden_ to provide all other files and resources for a _functional_ model run. Available configurations/resolutions are:
 
-  - `MOM5`: c180x72 atmosphere, 1440x1080x50 ocean
-  - `MOM6`: c180x72 atmosphere, 1440x1080x75 ocean
+  - `MOM5`: 
+     - c180x72L atmosphere, 1440x1080x50L ocean
+     - c90x72L  atmosphere, 360x200x50L  ocean
+  - `MOM6`: 
+     - c180x72L atmosphere, 1440x1080x75L ocean
+     - c12x72L atmosphere, 72x36x50L ocean
+
+- Reg configurations with `MOM5` coupled model, beaware of [this issue](https://github.com/GEOS-ESM/MOM5/issues/19).
+- Both of the ⬆️ `MOM6` coupled model configurations are being actively used and developed.
 
 ## How to run?
 In the _experiment_ directory, use `gcm_run.j` (this step is same as for the uncoupled model).
