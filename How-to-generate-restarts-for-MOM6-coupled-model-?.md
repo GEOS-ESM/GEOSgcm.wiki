@@ -76,7 +76,7 @@ slurm:
 ```
 
 **Be sure to**:
-- Set modules: `source .../GEOSgcm/@env/g5_modules`.
+- Set modules: `source .../GEOSgcm/@env/g5_modules`
 - Use the ⬆️ template as `.../GEOSgcm/install/bin/remap_restarts.py -c remap_params.yaml`
 
 5. Once all (atmosphere and sea ice) restarts have been generated, copy them to the experiment location and [run](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-run). 
