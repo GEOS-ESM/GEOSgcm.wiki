@@ -1,4 +1,4 @@
-## How to build
+## How to build?
 Can be found at this [link](https://github.com/GEOS-ESM/GEOSgcm#how-to-build-geos-gcm).
 
 To make your life easy, following is a summary:
@@ -18,7 +18,7 @@ exit 0
 ```
 all went okay!
 
-## How to set up an experiment
+## How to set up an experiment?
 - https://github.com/GEOS-ESM/GEOSgcm#run-the-gcm use `gcm_setup`, is same as for the uncoupled model, please see ⬇️ for differences.
 - Note following that are relevant to **coupled model**:
   ```
@@ -50,5 +50,5 @@ all went okay!
   - `MOM5`: c90x72 atmosphere, 360x200x50 ocean
   - `MOM6`: c90x72 atmosphere, 360x210x50 ocean
 
-## How to run
+## How to run?
 In the _experiment_ directory, use `gcm_run.j` (this step is same as for the uncoupled model).
