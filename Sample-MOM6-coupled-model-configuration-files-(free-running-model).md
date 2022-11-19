@@ -878,3 +878,57 @@ USE_SATSIM_MISR:  0
  ALBSNOWI: 0.7 
  MIN_FREEZE_SALINITY: 5.0 
 ```
+
+# `input.nml`
+
+In following the ocean is starting from _rest_ (e.g., climatology), because `input_filename` is set to `n`.  
+```
+ &MOM_input_nml
+         output_directory = './',
+         input_filename = 'n'
+         restart_input_dir = 'INPUT/',
+         restart_output_dir = 'RESTART/',
+         parameter_filename = 'MOM_input',
+                              'MOM_override' /
+
+ &diag_manager_nml
+ /
+```
+
+**Note**: 
+- If you have a set of ocean restarts and want to use them, simply set `input_filename = 'r'` in the above.
+- If restarts are to be written out while the simulation proceeds, add following, so they are written out every three (3) hours.
+```
+ &coupler_nml
+         restart_interval = 0,0,0,3,0,0
+``` 
+
+# Set of overrides to MOM6
+
+```
+! Blank file in which we can put "overrides" for parameters
+
+#override LAYOUT = 36, 10
+#override DT = 450.0
+#override DT_THERM = 450.
+!BAD_VAL_SST_MIN = -3.0
+!BAD_VAL_SSS_MAX = 55.0
+#override HFREEZE = 2.0
+
+! disable checksums
+#override RESTART_CHECKSUMS_REQUIRED = False
+
+!VERBOSITY = 9
+!DEBUG = True
+!REPORT_UNUSED_PARAMS = True
+
+#override GUST_CONST = 1.e-31
+
+#override NUM_DIAG_COORDS = 1
+#override DIAG_COORDS = "z Z ZSTAR"
+#override DIAG_COORD_DEF_Z = "WOA09"
+
+#override TIDEAMP_FILE = "tidal_amplitude.v20140616.nc_newtopo_config.nc"
+#override GEOTHERMAL_FILE = "geothermal_davies2013_v1_newtopo_config.nc"
+#override CHL_FILE = "seawifs-clim-1997-2010.1440x1080.v20180328_newtopo_config.nc"
+```
