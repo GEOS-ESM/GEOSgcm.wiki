@@ -20,7 +20,7 @@ all went okay!
 
 ## How to set up an experiment?
 - We will use [gcm_setup](https://github.com/GEOS-ESM/GEOSgcm_App/blob/develop/gcm_setup). See [here](https://github.com/GEOS-ESM/GEOSgcm#run-the-gcm) for instructions. 
--  Options to be selected are mostly similar to the uncoupled model, see ⬇️ for differences.
+-  Options to be selected are mostly _defaults_ and are same as the uncoupled model, see ⬇️ for differences.
 
   ```
    ...
