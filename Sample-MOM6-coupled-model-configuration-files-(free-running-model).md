@@ -903,7 +903,9 @@ In following the ocean is starting from _rest_ (e.g., climatology), because `inp
          restart_interval = 0,0,0,3,0,0
 ``` 
 
-# Set of overrides to MOM6
+# `MOM_override`
+
+Set of overrides to MOM6
 
 ```
 ! Blank file in which we can put "overrides" for parameters
