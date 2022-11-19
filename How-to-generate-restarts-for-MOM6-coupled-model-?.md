@@ -75,7 +75,7 @@ slurm:
   constraint: sky
 ```
 
-**Be sure to have**:
+**Be sure to**:
 - Set modules: `source .../GEOSgcm/@env/g5_modules`.
 - Use the ⬆️ template as `.../GEOSgcm/install/bin/remap_restarts.py -c remap_params.yaml`
 
