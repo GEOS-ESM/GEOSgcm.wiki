@@ -1,4 +1,4 @@
-# Set up a run for 1-day
+# `CAP.rc` Set up a run for 1-day
 
 See `JOB_SGMT` in `CAP.rc` file. It has `YYYYMMDD HHMMSS` format for number of years (YYYY), months (MM), etc.
 
