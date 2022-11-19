@@ -25,18 +25,41 @@ all went okay!
   ```
    ...
    ...
+   ...
+   Enter the Atmospheric Horizontal Resolution code:
+   --------------------------------------
+            Cubed-Sphere
+   --------------------------------------
+   c12  --  8   deg 
+   c24  --  4   deg 
+   c48  --  2   deg 
+   c90  --  1   deg 
+   c180 -- 1/2  deg (56-km) 
+   c360 -- 1/4  deg (28-km)  
+   c720 -- 1/8  deg (14-km) 
+   c1440 - 1/16 deg ( 7-km) 
+             DYAMOND Grids                 
+   c768 -- 1/8  deg (12-km) 
+   c1536 - 1/16 deg ( 6-km) 
+   c3072 - 1/32 deg ( 3-km) 
+ 
+ c180
+
+   ...
+   ...
+   ...
    Do you wish to run the COUPLED Ocean/Sea-Ice Model? (Default: NO or FALSE)
-   YES
+ YES
 
    Choose an Ocean Model: (Default: MOM5)
    MOM5
-   _or_
    MOM6
+ MOM6
 
    Enter the Ocean Lat/Lon Horizontal Resolution: IM JM (Default: 360 210)
-   1440 1080
+ 1440 1080
    Enter the Ocean Model Vertical Resolution: LM (Default: 50)
-   75
+ 75
    ...
    ...
    ...
