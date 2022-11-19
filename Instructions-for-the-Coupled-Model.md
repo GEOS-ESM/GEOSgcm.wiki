@@ -67,7 +67,7 @@ all went okay!
 
 The ⬆️ example illustrates how to set up an experiment with `MOM6` coupled model at c180x72L (atmosphere), 1440x1080x75L (ocean) resolution.
 
-### Note:
+**Note**:
 - If the horizontal and/or vertical resolutions are not the default values, it is the user's _burden_ to provide all other files and resources for a _functional_ model run. Available configurations/resolutions are:
 
   - `MOM5`: 
