@@ -1,5 +1,5 @@
 # `CAP.rc` 
-Set up a run for 1-day
+Set up a run for 1-day, checkpointing in 3-hour segments
 
 See `JOB_SGMT` in `CAP.rc` file. It has `YYYYMMDD HHMMSS` format for number of years (YYYY), months (MM), etc.
 
@@ -11,8 +11,8 @@ HIST_CF: HISTORY.rc
 
 BEG_DATE:     18910301 000000
 END_DATE:     29990302 210000
-JOB_SGMT:     00000001 000000
-NUM_SGMT:     1
+JOB_SGMT:     00000000 030000
+NUM_SGMT:     8
 HEARTBEAT_DT:       450
 
 USE_SHMEM: 0
