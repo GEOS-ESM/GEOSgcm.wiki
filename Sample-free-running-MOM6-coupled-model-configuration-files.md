@@ -897,11 +897,6 @@ In following the ocean is starting from _rest_ (e.g., climatology), because `inp
 
 **Note**: 
 - If you have a set of ocean restarts and want to use them, simply set `input_filename = 'r'` in the above.
-- If restarts are to be written out while the simulation proceeds, add following, so they are written out every three (3) hours.
-```
- &coupler_nml
-         restart_interval = 0,0,0,3,0,0
-``` 
 
 # `MOM_override`
 
