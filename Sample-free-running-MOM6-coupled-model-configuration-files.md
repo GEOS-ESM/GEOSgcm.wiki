@@ -929,3 +929,30 @@ Set of overrides to MOM6 configuration (set via `MOM_input`)
 #override GEOTHERMAL_FILE = "geothermal_davies2013_v1_newtopo_config.nc"
 #override CHL_FILE = "seawifs-clim-1997-2010.1440x1080.v20180328_newtopo_config.nc"
 ```
+
+# Setting to checkpoint/save restarts while the model is running
+
+⬆️ [AGCM.rc](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#agcmrc) has to change for the `Restart Record Parameters`:
+
+```
+# Restart Record Parameters
+# -------------------------
+#RECORD_FINAL:  >>>RECFINL<<<
+#RECORD_FREQUENCY: 000000       000000
+#RECORD_REF_DATE: >>>REFDATE<<< >>>FCSDATE<<<
+#RECORD_REF_TIME: >>>REFTIME<<< >>>FCSTIME<<<
+```
+
+to following. 
+
+```
+# Restart Record Parameters
+# -------------------------
+RECORD_FREQUENCY: 030000
+RECORD_REF_DATE: 20210630
+RECORD_REF_TIME: 210000
+```
+
+This will write restarts every `3 hours`. 
+
+**Note**: The workflow from `gcm_run.j`, if that's what you used, is _unaware_ of this  setting for MOM's `RESTART/`. Moreover, there is NO guarantee that ALL intermediate atmosphere and sea restarts will be _properly_ saved and archived, you will have them in the `scratch/`, the atmosphere and sea ice set has timestamp in the file name; MOM set (i.e., `RESTART/`) is your responsibility to rename or copy with the timestamp.
