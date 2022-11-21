@@ -1,5 +1,5 @@
 # `CAP.rc` 
-Set up a run for 1-day, checkpointing in 3-hour segments
+Set up a run for 1-day, run in `8` segments, each `3-hour` long.
 
 See `JOB_SGMT` in `CAP.rc` file. It has `YYYYMMDD HHMMSS` format for number of years (YYYY), months (MM), etc.
 
