@@ -270,10 +270,11 @@ ANA_LM: 72
  
 # Typical MERRA-2 Regular REPLAY Configuration
 # --------------------------------------------
-  REPLAY_ANA_EXPID:   MERRA-2
-  REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/share/gmao_ops/verification/MERRA-2
+  REPLAY_ANA_EXPID:   MERRA2
+  REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/merra2/data/ana/MERRA2_all
+
   REPLAY_MODE: Regular
-  REPLAY_FILE: ana/Y%y4/M%m2/MERRA-2.ana.eta.%y4%m2%d2_%h2z.nc4
+  REPLAY_FILE: /discover/nobackup/projects/gmao/merra2/data/ana/MERRA2_all/Y%y4/M%m2/MERRA2.ana.eta.%y4%m2%d2_%h2z.nc4
 # -----------------------------------------------------------------
 
 #   ANA EXPID and LOCATION used for REPLAY
