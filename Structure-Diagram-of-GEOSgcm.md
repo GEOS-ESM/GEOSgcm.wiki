@@ -16,11 +16,11 @@ chem --> GOCART[[GOCART]]
 chem --> QuickChem[[QuickChem]]
 chem --> CARMA
 chem --> geoschem[[GEOS-CHEM]]
-chem --> GMI
+chem --> GMI[[GMI]]
 chem --> hemco[[HEMCO]]
 chem --> MAM
-chem --> StratChem
-chem --> TR
+chem --> SC[[StratChem]]
+chem --> TR[[TR]]
 phys --> rad[[Radiation]]
 rad --> Solar
 rad --> Irrad
