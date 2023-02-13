@@ -44,6 +44,5 @@ ocean --> MOM6
 ocean --> Obio
 ocean --> SeaIce
 SeaIce --> CICE6[[CICE6]]
-click CICE6 "https://www.github.com" "This is a tooltip for a link"
 gcm --> mkiau
 ```
