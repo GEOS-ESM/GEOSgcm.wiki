@@ -1,14 +1,12 @@
-## Generic Advice for users of GEOS GCM at NCCS
-
-* General user guide 
+##  General user guide 
 
   https://www.nccs.nasa.gov/nccs-users/instructional/using-discover
 
-* Logging in to NCCS
+##  Logging in to NCCS
 
   https://www.nccs.nasa.gov/nccs-users/instructional/logging-in 
 
-* File System & Storage 
+##  File System & Storage 
 
   https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-system-storage 
 
@@ -16,14 +14,14 @@
 
   * https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-system-storage/show-quota
 
-* File Transfer 
+##  File Transfer 
 
   https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-transfer 
 
-* Using SLURM (Discover’s job scheduler) 
+##  Using SLURM (Discover’s job scheduler) 
 
   https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm 
 
-* Running jobs (including interactive jobs) 
+##  Running jobs (including interactive jobs) 
 
   https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm/submit-jobs 
