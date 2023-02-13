@@ -189,3 +189,5 @@ You must now copy your Initial Conditions into:
 -----------------------------------------------
 /discover/nobackup/mathomp4/Experiments/test-c48
 ```
+
+You can now proceed to [running an experiment](Running-an-AMIP-Experiment)
