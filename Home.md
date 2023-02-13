@@ -2,6 +2,51 @@ This page will point users of the GEOS GCM to documentation designed to help use
 
 ## Generic Information
 
+### Structure of GEOS
+
+The GEOS GCM is made of up of variety of gridded components linked together by an infrastructure layer called MAPL based on ESMF. The model is  based on a "fixture" which is a base repository which contains the necessary CMake and control files to build the model.
+
+#### mepo
+
+The GEOS GCM uses a Python utility called [mepo](https://github.com/GEOS-ESM/mepo/) to manage (m)ultiple git r(epo)sitories instead of using other technologies like Git submodules. mepo uses a YAML file that help
+
+* [mepo command reference](https://github.com/GEOS-ESM/mepo/wiki/Mepo-Commands)
+* [Suggested workflow for Feature development](https://github.com/GEOS-ESM/mepo/wiki/Workflow:-Feature-Development)
+* [Suggested workflow for Science development](https://github.com/GEOS-ESM/mepo/wiki/Workflow:-Science-Development)
+* [Presentation about mepo](https://github.com/GEOS-ESM/mepo/wiki/files/MEPO-2020Nov19.pptx)
+
+#### Fixtures
+
+A "fixture" is what we call the "base" of the GEOS GCM. This repository, GEOSgcm, is the "fixture" for the GEOS GCM. If you clone it with git, you'll see that is it very light and there is no real source code. Instead, it is mainly just CMake code as well as an important file: [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml). This YAML file is what controls how our model is laid out and what it consists of.
+
+#### Components
+
+The main components of GEOS are other repositories in the GEOS-ESM GitHub organization. Examples include:
+
+* [GEOSgcm_GridComp](https://github.com/GEOS-ESM/GEOSgcm_GridComp/)
+* [GEOS_OceanGridComp](https://github.com/GEOS-ESM/GEOS_OceanGridComp/)
+* [GEOS_RadiationGridComp](https://github.com/GEOS-ESM/GEOS_RadiationGridComp/)
+* ...
+
+This components are laid out in the source tree by the [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml) file in the main fixture. In this file you'll see entries like:
+
+```yaml
+GEOSgcm_GridComp:
+  local: ./src/Components/@GEOSgcm_GridComp
+  remote: ../GEOSgcm_GridComp.git
+  tag: v1.17.3
+  sparse: ./config/GEOSgcm_GridComp.sparse
+  develop: develop
+
+FVdycoreCubed_GridComp:
+  local: ./src/Components/@GEOSgcm_GridComp/GEOSagcm_GridComp/GEOSsuperdyn_GridComp/@FVdycoreCubed_GridComp
+  remote: ../FVdycoreCubed_GridComp.git
+  tag: v1.12.1
+  develop: develop
+```
+
+This file tells mepo to clone version `v1.17.3` (`tag`) of GEOSgcm_GridComp from the `../GEOSgcm_GridComp.git` repository (`remote`, where `../` means its URL is relative to the fixtures) and put it on disk at `./src/Components/@GEOSgcm_GridComp` (`local`). For more information about mepo, see the above links or contact the GMAO SI Team.
+
 ### Computing Centers
 
 Most users of GEOS will build and run GEOS on NASA Supercomputing resources. This is mainly due to both the [libraries](https://github.com/GEOS-ESM/ESMA-Baselibs) needed to build and run GEOS as well as the boundary conditions, emissions, etc. needed to run the model.
@@ -15,9 +60,251 @@ In general, GEOS is supported at [NCCS](https://www.nccs.nasa.gov/) and [NAS](ht
 
 GEOS does currently build Docker containers with each release, but this is still slightly unsupported and is more in a testing/experimental page. If you need information about this, please contact the SI Team. 
 
+## Working with the GEOS GCM
+
+The instructions to clone, build, and run the GEOS GCM can be found in the [main README](https://github.com/GEOS-ESM/GEOSgcm/blob/main/README.md) for the fixture and often that is the canonical place to find instructions but we will 
+
+### Preliminary Steps
+
+#### Shell configuration
+
+Users are recommended to add the following lines to their shell start up rc files. For users of bash, we recommend adding to `.bashrc`:
+
+```bash
+umask 0022
+ulimit -s unlimited
+```
+
+and for users of `csh` or `tcsh` we recommend adding to `.cshrc` or `.tcshrc`:
+
+```csh
+umask 0022
+limit stacksize unlimited
+```
+
+#### Load Build Modules (at NASA or other systems)
+
+In your `.bashrc` or `.tcshrc` or other rc file add a line:
+
+##### NCCS
+```
+module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
+```
+
+##### NAS
+```
+module use -a /nobackup/gmao_SIteam/modulefiles
+```
+
+##### GMAO Desktops
+
+On the GMAO desktops, the SI Team modulefiles should automatically be
+part of running `module avail` but if not, they are in:
+
+```
+module use -a /ford1/share/gmao_SIteam/modulefiles
+```
+
+Also do this in any interactive window you have. This allows you to get module files needed to correctly checkout and build the model.
+
+#### GEOSenv
+
+At NASA centers, we maintain a module, `GEOSenv` which provided more recent `git` and `CMake` modules as well as access to `mepo`. You can get this by loading the `GEOSenv` module:
+```
+module load GEOSenv
+```
+
+NOTE: It is *not* recommended to add this to `.bashrc` or `.tcshrc` unless it is done *ONLY* with interactive shells. Running `module load` commands in shell startup files can have adverse effects otherwise.
+
+### Cloning
+
+On GitHub, there are three ways to clone the model: SSH, HTTPS, or GitHub CLI.
+The first two are "git protocols" which determine how `git` communicates with
+GitHub: either through https or ssh. (The latter is a CLI that uses either ssh or
+https protocol underneath.)
+
+For developers of GEOS, the SSH git protocol is recommended as it can avoid some issues if
+[two-factor authentication
+(2FA)](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa)
+is enabled on GitHub.
+
+#### SSH
+
+To clone the GEOSgcm using the SSH url (starts with `git@github.com`), you run:
+```
+git clone -b vX.Y.Z git@github.com:GEOS-ESM/GEOSgcm.git
+```
+where `vX.Y.Z` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
+
+##### Permission denied (publickey)
+
+If this is your first time using GitHub with any SSH URL, you might get this
+error:
+```
+Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+```
+
+If you do see this, you need to [upload an ssh
+key](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account)
+to your GitHub account. This needs to be done on any machine that you want to
+use the SSH URL through.
+
+#### HTTPS
+
+To clone the model through HTTPS you run:
+
+```
+git clone -b vX.Y.Z https://github.com/GEOS-ESM/GEOSgcm.git
+```
+where `vX.Y.Z` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
+
+Note that if you use the HTTPS URL and have 2FA set up on GitHub, you will need
+to use [personal access
+tokens](https://docs.github.com/en/github/authenticating-to-github/accessing-github-using-two-factor-authentication#authenticating-on-the-command-line-using-https)
+as a password.
+
+#### GitHub CLI
+
+You can also use the [GitHub CLI](https://cli.github.com/) with:
+```
+gh repo clone GEOS-ESM/GEOSgcm -- -b vX.Y.Z
+```
+where `vX.Y.Z` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
+
+Note that when you first use `gh`, it will ask what your preferred git protocol
+is (https or ssh) to use "underneath". The caveats above will apply to whichever
+you choose.
+
+### Building
+
+#### Single Step Building of the Model
+
+If all you wish is to build the model, you can run `parallel_build.csh` from a head node. Doing so will checkout all the external repositories of the model and build it. When done, the resulting model build will be found in `build/` and the installation will be found in `install/` with setup scripts like `gcm_setup` and `fvsetup` in `install/bin`.
+
+##### Develop Version of GEOS GCM
+
+`parallel_build.csh` provides a special flag for checking out the
+development branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util. If you run:
+
+```
+parallel_build.csh -develop
+```
+then `mepo` will run:
+
+```
+mepo develop GEOSgcm_GridComp GEOSgcm_App GMAO_Shared GEOS_Util
+```
+
+##### Debug Version of GEOS GCM
+
+To obtain a debug version, you can run `parallel_build.csh -debug` which will build with debugging flags. This will build in `build-Debug/` and install into `install-Debug/`.
+
+##### Do not create and install source tarfile with parallel_build
+
+Note that running with `parallel_build.csh` will create and install a tarfile of the source code at build time. If you wish to avoid
+this, run `parallel_build.csh` with the `-no-tar` option.
+
+##### Passing additional CMake options to `parallel_build.csh`
+
+While `parallel_build.csh` has many options, it does not cover all possible CMake options possible in GEOSgcm. If you wish to
+pass additional CMake options to `parallel_build.csh`, you can do so by using `--` and then the CMake options. Note that *anything*
+after the `--` will be interpreted as a CMake option, which could lead to build issues if not careful.
+
+For example, if you want to build a develop Debug build on Cascade Lake while turning on StratChem reduced mechanism and the CODATA
+2018 options:
+
+```
+parallel_build.csh -develop -debug -cas -- -DSTRATCHEM_REDUCED_MECHANISM=ON -DUSE_CODATA_2018_CONSTANTS=ON
+```
+
+As noted above all the "regular" `parallel_build.csh` options must be listed before the `--` flag.
+
+#### Multiple Steps for Building the Model
+
+The steps detailed below are essentially those that `parallel_build.csh` performs for you. Either method should yield identical builds.
+
+##### Mepo
+
+The GEOS GCM is comprised of a set of sub-repositories. These are
+managed by a tool called [mepo](https://github.com/GEOS-ESM/mepo). To
+clone all the sub-repos, you can run `mepo clone` inside the fixture:
+
+```
+cd GEOSgcm
+mepo clone
+```
+
+This command initializes the multi-repository and clones and assembles all the sub-repositories according to
+`components.yaml`
+
+##### Checking out develop branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util
+
+To get development branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util (a la
+the `-develop` flag for `parallel_build.csh`, one needs to run the
+equivalent `mepo` command. As mepo itself knows (via `components.yaml`) what the development branch of each
+subrepository is, the equivalent of `-develop` for `mepo` is to
+checkout the development branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util:
+```
+mepo develop GEOSgcm_GridComp GEOSgcm_App GMAO_Shared GEOS_Util
+```
+
+This must be done *after* `mepo clone` as it is running a git command in
+each sub-repository.
+
+#### Build the Model
+
+##### Load Compiler, MPI Stack, and Baselibs
+On tcsh:
+```
+source @env/g5_modules
+```
+or on bash:
+```
+source @env/g5_modules.sh
+```
+
+##### Create Build Directory
+We currently do not allow in-source builds of GEOSgcm. So we must make a directory:
+```
+mkdir build
+```
+The advantages of this is that you can build both a Debug and Release version with the same clone if desired.
+
+##### Run CMake
+CMake generates the Makefiles needed to build the model.
+```
+cd build
+cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install
+```
+This will install to a directory parallel to your `build` directory. If you prefer to install elsewhere change the path in:
+```
+-DCMAKE_INSTALL_PREFIX=<path>
+```
+and CMake will install there.
+
+###### Create and install source tarfile
+
+Note that running with `parallel_build.csh` will create and install a tarfile of the source code at build time. But if CMake is run by hand, this is not the default action (as many who build with CMake by hand are developers and not often running experiments). In order to enable this at install time, add:
+```
+-DINSTALL_SOURCE_TARFILE=ON
+```
+to your CMake command.
+
+##### Build and Install with Make
+```
+make -jN install
+```
+where `N` is the number of parallel processes. On discover head nodes, this should only be as high as 2 due to limits on the head nodes. On a compute node, you can set `N` has high as you like, though 8-12 is about the limit of parallelism in our model's make system.
+
+
+### Running
+
 ## Building GEOS GCM
 
-Details for building GEOS GCM can be found in the (main README)[README.md]
 
 ## Running GEOS GCM
 
