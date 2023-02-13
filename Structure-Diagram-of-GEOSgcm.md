@@ -43,6 +43,6 @@ ocean --> MOM5
 ocean --> MOM6
 ocean --> Obio
 ocean --> SeaIce
-SeaIce --> CICE6
+SeaIce --> CICE6[[CICE6]]
 gcm --> mkiau
 ```
