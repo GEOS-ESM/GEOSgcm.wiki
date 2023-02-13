@@ -308,5 +308,12 @@ cd install/bin
 ./gcm_setup
 ```
 
-You can find more information to 
+You can find more information to run the model in either atmosphere/data ocean mode (aka AMIP):
 
+* [Setting up an AMIP experiment](Setting-up-an-AMIP-Experiment)
+* [Running an AMIP experiment](Running-an-AMIP-Experiment)
+
+or coupled atmosphere/ocean mode:
+
+* [Instructions for the Coupled Model](Instructions-for-the-Coupled-Model)
+* [Sample free running MOM6 configuration files](Sample-free-running-MOM6-coupled-model-configuration-files)
