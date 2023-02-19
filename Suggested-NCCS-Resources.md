@@ -1,14 +1,79 @@
-##  General user guide 
 
-  https://www.nccs.nasa.gov/nccs-users/instructional/using-discover
+The NASA Center for Climate Simulation (NCCS) has a computing infrastructure that allow users to run applications (using multiple cores and GPUs), perform visualization and store data. The main NCCS platform that new GMAO staff needs to be familair with is [`discover`](https://www.nccs.nasa.gov/systems/discover). We briefly describe in this document how to access `discover`, the initial setup procedures, and how use the system to complile and run your application.
 
-##  Logging in to NCCS
+## 1 General Overview of `discover`
 
-  https://www.nccs.nasa.gov/nccs-users/instructional/logging-in 
+A description of `discover is available at:
 
-### Suggested `.ssh/config` for NCCS
+  [Using Discover](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover)
 
-It is a good idea to follow the link above. Once you have, the following is a good sample `.ssh/config` file to use (change `<USERNAME>` to your username):
+  If you do not already have an account, please send an email to NCCS Support: `support at nccs dot nasa dot gov`
+
+
+## 2 Logging in to NCCS
+
+As soon as you receive the credential (`USERNAME`,  `password`, token) to use `discover`, you can access the paltform from your workstation by issuing the command:
+
+```
+ssh -XY <USERNAME>@login.nccs.nasa.gov
+```
+
+Once you are connected, you will be asked to authenticate your access using [RSA SecurID authentication](https://www.nccs.nasa.gov/nccs-users/instructional/user-setup):
+
+```
+PASSCODE: Enter your hardware or software token code here
+host: discover
+password: YOUR_NCCS_PASSWORD
+```
+
+We recommend that you check the [Bastion Host](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host) webpage to verify that you properly completed this step.
+
+## 3 Initial Steps on `discover`
+
+The webpage [Logging-In & Passwords](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in) gives more details on the steps presented here,
+
+### 3.1 Selecting your Shell
+When you are connected to `discover`, you may want to select your default Shell, `bash` being the default. 
+To   switch to a different default shell (`csh`, `tcsh`, `ksh`), contact `support at nccs dot nasa dot gov`.
+
+### 3.2  Passwordless SSH/SCP between NCCS Systems
+Users have the ability to `ssh` or `scp` within the NCCS systems without typing their NCCS passwords by setting up authorization keys. This step is required to run applications.
+
+From your home directory on `discover`, create a new authorized_keys by typing:
+
+```
+chmod 0700 $HOME/.ssh
+cd $HOME/.ssh
+ssh-keygen
+```
+Hit the `enter/return` key two times for the prompted questions. This will create a pair of private and public identity files, `id_rsa` and `id_rsa.pub`, under the `.ssh` directory.
+
+Copy the file `id_rsa.pub` into `authorized_keys` in the same directory:
+
+```
+cat id_rsa.pub >> authorized_keys
+```
+
+Copy the contents of `id_rsa.pub` file from `discover` to `dirac`:
+
+```
+scp $HOME/.ssh/id_rsa.pub <USERNAME>@dirac.nccs.nasa.gov:~/.ssh/id_rsa.pub.discover
+```
+
+Access to `dirac`:
+
+```
+ssh dirac
+```
+and from there, type:
+```
+cat $HOME/.ssh/id_rsa.pub.discover >> $HOME/.ssh/authorized_keys
+exit
+```
+
+### 3.3 Suggested `.ssh/config` for NCCS
+
+Still on `discover`, edit the file file `$HOME/.ssh/config` to include (change `<USERNAME>` to your username):
 ```
 Host github.com
    ForwardX11 no
@@ -39,25 +104,33 @@ host discover discover?? discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov datapo
    PKCS11Provider      /usr/lib/ssh-keychain.dylib
 ```
 
-##  File System & Storage 
+Now you have the initial settings to proper use `discover` to run your GEOS related applications.
 
-  https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-system-storage 
+## 4 Other Important Resources
 
-  The home directory at NCCS is backed up, but quite small. Indeed, it will not even hold a build of GEOSgcm. So, we recommend building doing most work in nobackup or other project directories. This page details how to see your current quota
+### 4.1 Using SLURM (Discover’s job scheduler) 
 
-  * https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-system-storage/show-quota
+NCCS provides SchedMD's Slurm resource manager for users to control their applications on `discover`. 
+The SLURM tools allows users to schedule their jobs and request the computing resources (such as CPU time, memory, etc.) they need to execute their applications. Please refer to the documentaion below for more information:
 
-##  File Transfer 
+  [Using SLURM](https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm) 
 
-  https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-transfer 
+To submit jobs using SLURM, the webpage [Running Jobs on Discover using Slurm](https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm) explains how to use the queueing system or an interactive session (for better productivity and for quick access to the processor resources you need).
 
-##  Using SLURM (Discover’s job scheduler) 
+### 4.2 File System & Storage 
 
-  https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm 
+The home directory in any NCCS platform is quite small and is regularly backed up.
+We recommend that users keep in their home directories only source code files and avoid storing there any file and data that takes disc space. NCCS has a [file storage system](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-system-storage) provide options to store files for short-term and/or long-term periods. We recommend the use on `discover` of the `NOBACKUP` file system to compile and run your application.
 
-##  Running jobs (including interactive jobs) 
+The disc resources are not unlimited. It is important to be self-aware of any file system you are using and know the maximum number of files you can have and the maximum amount of disc space you can use. The page [Show Quota](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-system-storage/show-quota) shows how to deterime the quota in each file system.
 
-  https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm/submit-jobs 
+
+### 4.3  File Transfer 
+
+Running application on NCCS platforms requires data files and generate output files that are stored at different locations. 
+Depeneding on the need, we need to transfer files from one storage location to another. The [File transfer](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-transfer) webpage provides all the options available and describes how transferring files is done.
+
+
 
 ---
 
