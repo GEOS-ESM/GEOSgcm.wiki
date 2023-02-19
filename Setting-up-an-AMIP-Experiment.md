@@ -1,11 +1,14 @@
-Once the model has built successfully, you will have an `install/` directory in your checkout. To run `gcm_setup` go to the `install/bin/` directory and run it there:
+Once the model has built successfully, you will have an `install/` directory in your source code main directory. 
+We recommend that you always execute the "setup" script that has a suite of default configurations and 
+is meant to create an experiment directory.
+Go to the  `install/bin/` directory and run the `gcm_setup` script:
 ```
-$ ./gcm_setup
+./gcm_setup
 ```
+You will answer a series of questions to determine the model configuration (horizontal resolution, vertical resolution, Aerosols type, etc.) you are interested in. In all the following steps, `gcm_setup` will often display a "default". If so, you can press `Enter` to accept the default.
 
-In all the following steps, `gcm_setup` will often display a "default". If so, you can press `Enter` to accept the default.
-
-The gcm_setup script asks you to provide an experiment name. Your experiment name (later called `EXPID`) should be one word with no spaces, not starting with a numeral.
+### 1 Experiment Information
+The `gcm_setup` script asks you to provide an experiment name. Your experiment name (later called `EXPID`) should be one word with no spaces, not starting with a numeral.
 
 ```
 Enter the Experiment ID:
@@ -18,7 +21,10 @@ Enter a 1-line Experiment Description:
 test-c48
 ```
 
-Spaces are ok here. Next it will ask if you wish to CLONE an experiment. If yes, you can point this to another experiment and the setup script will try and duplicate all the RC, etc. files. 
+Spaces are ok here. 
+
+### 2 Using Settings from a Previous Experiment
+Next it will ask if you wish to `CLONE` (use settings from a previous experiment) an experiment. If yes, you can point this to an existing experiment directory and the setup script will try and duplicate all the RC files, initial data files, etc.. 
 
 ```
 Do you wish to CLONE an old experiment? (Default: NO or FALSE)
@@ -26,7 +32,9 @@ Do you wish to CLONE an old experiment? (Default: NO or FALSE)
 
 For now, though, choose NO to create a new experiment.
 
-It will now ask you for the atmospheric model resolution, expecting the code for one of the displayed resolutions.
+### 3 Atmospheric Model Resolution
+
+You will now be asked to provide the atmospheric model resolution, expecting the code for one of the displayed resolutions.
 
 ```
 Enter the Atmospheric Horizontal Resolution code:
@@ -47,15 +55,20 @@ Enter the Atmospheric Horizontal Resolution code:
    c3072 - 1/32 deg ( 3-km)
 
 ```
-For your first time out you will probably want to enter `c48`.
+If you are attempting to run the code for the first, we recommend that you enter `c48`.
+
 
 Next it will ask you about the vertical resolution:
 ```
 Enter the Atmospheric Model Vertical Resolution: LM (Default: 72)
 ```
-As you can see, this question has a default of 72, which is the vertical resolution GEOS is normally run at, though support exists for 91, 137, and 181 levels. (Often, though, emissions or other boundary conditions might need to be made to fully support other vertical resolutions.
+As you can see, this question has a default of `72`, which is the vertical resolution GEOS is normally run at, 
+though support exists for `91`, `137`, and `181` levels. 
+It is important to note that emissions or other boundary conditions might need to be made to fully support other vertical resolutions.
 
-Next it will ask you about the moist microphysics you wish to run:
+### 4 Moist Microphysics
+
+Provide the moist microphysics you wish to run:
 ```
 Enter Choice for Atmospheric Model Microphysics: (Default: 1MOM)
    1MOM  --  3-phase 1-moment Bacmeister et al
@@ -63,18 +76,21 @@ Enter Choice for Atmospheric Model Microphysics: (Default: 1MOM)
    MG1   --  3-phase 2-moment Morrison & Gettleman
 ```
 
+### 5 Hydrostatic Atmospheric Dynamics
 Next, it will ask if you want to use hydrostatic atmospheric dynamics:
 ```
 Use Hydrostatic Atmosphere? (Default: TRUE)
 ```
 Unlike many questions, the default for this might change depending on how GEOS was built. Unless you know what you are doing, accepting the default here is advised.
 
-The next question will involve the IOserver. This is a capability of GEOS (specifically [pFIO in MAPL](https://github.com/GEOS-ESM/MAPL/wiki/PFIO:-a-High-Performance-Client-Server-I-O-Layer)) to handle (some) input and output on nodes external to the model. This way the model can run and asynchronously output without stopping the model. This questions' default is resolution-dependent. At lower resolutions (c12, c24, c48), this is defaulted to `NO` as it is often unnecessary. But at higher-resolutions, it defaults to `YES`. NOTE: That if you enable the ioserver, it increases the number of nodes you need, though usually only by a few even at the highest resolutions (see [here](https://github.com/GEOS-ESM/MAPL/wiki/PFIO:-a-High-Performance-Client-Server-I-O-Layer) for more info).
+### 6 Use IOserver and Type of Processor
+
+The next question will involve the IOserver. This is a capability of GEOS (specifically [pFIO in MAPL](https://github.com/GEOS-ESM/MAPL/wiki/PFIO:-a-High-Performance-Client-Server-I-O-Layer)) to handle (some) input/output (I/O) on nodes external to the model. This way the model can run and asynchronously output without stopping the model. The default answer to this question is resolution-dependent. At lower resolutions (`c12`, `c24`, `c48`), this is defaulted to `NO` as it is often unnecessary. But at higher-resolutions, it defaults to `YES`. NOTE: That if you enable the IOserver, it increases the number of nodes you need, though usually only by a few even at the highest resolutions (see [here](https://github.com/GEOS-ESM/MAPL/wiki/PFIO:-a-High-Performance-Client-Server-I-O-Layer) for more info).
 ```
 Do you wish to IOSERVER? (Default: NO or FALSE)
 ```
 
-Next we will ask which processor type you wish to run on. This question is only valid at NCCS and NAS where we know the processors of the cluster, and the accepted answers will change depending on the center. For NCCS you will see:
+Next we will ask which processor type you wish to run on. This question is only valid at NCCS and NAS where we know the processors of the cluster, and the accepted answers will change depending on the center. If you plan to use a [NCCS platform](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover) you will see the options:
 
 ```
 Enter the Processor Type you wish to run on:
@@ -84,6 +100,7 @@ Enter the Processor Type you wish to run on:
 
 ```
 
+### 7 Selection of the Coupled Ocean Model
 Next it will ask if you want to run the coupled ocean model. If you wish to, we refer you to other documentation for the [setting up coupled model.](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model)
 
 ```
@@ -99,6 +116,7 @@ Enter the Data_Ocean Horizontal Resolution code: o1 (1  -deg,  360x180  Reynolds
                                                  CS (Cubed-Sphere OSTIA)
 ```
 
+### 8 Selection of the Surface Models
 The next two questions involve the surface models being used. For most users, the defaults of `Icarus-NLv3` and `Catchment` are appropriate:
 
 ```
@@ -109,6 +127,7 @@ Enter the choice of  Land Surface Model using: 1 (Default: Catchment), 2 (Catchm
 1
 ```
 
+### 9 Selection of the Aerosols
 The next questions will ask about the Aerosols used with GOCART. Here we'll select `Actual` aerosols and the `AMIP` set of files:
 ```
 Do you wish to run GOCART with Actual or Climatological Aerosols? (Enter: A (Default) or C)
@@ -118,6 +137,7 @@ Enter the GOCART Emission Files to use: AMIP (Default) or OPS:
 AMIP
 ```
 
+### 10 Other Model Setups
 After this are some questions about various setups in the model. The default is often your best bet if you are not sure. First a question about the history template to use:
 
 ```
