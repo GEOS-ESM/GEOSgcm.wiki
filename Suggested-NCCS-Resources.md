@@ -123,6 +123,33 @@ The SLURM tools allows users to schedule their jobs and request the computing re
 
 To submit jobs using SLURM, the webpage [Running Jobs on Discover using Slurm](https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm) explains how to use the queueing system or an interactive session (for better productivity and for quick access to the processor resources you need).
 
+#### Getting interactive nodes
+
+We recommend using only the Skylake and Cascade Lake nodes at NCCS for doing work. You can get these nodes interactively with these commands:
+
+* Cascade Lake
+  ```
+  xalloc --constraint=cas --nodes=N --ntasks-per-node=45 --job-name=Interactive --time=HH:MM:SS --account=ACCOUNT
+  ```
+* Skylake
+  ```
+  xalloc --constraint=sky --nodes=N --ntasks-per-node=40 --job-name=Interactive --time=HH:MM:SS --account=ACCOUNT
+  ```
+
+You will need to fill in the actual number of nodes, `--nodes=N`, the time, `HH:MM:SS` and the account to run under, ACCOUNT. So for example 4 Cascade Lake nodes for 3 hours using account t1234 would be:
+```
+  xalloc --constraint=cas --nodes=4 --ntasks-per-node=45 --job-name=Interactive --time=03:00:00 --account=t1234
+```
+
+If you need a node quickly, you can often use the [Debug QOS](https://www.nccs.nasa.gov/nccs-users/instructional/using-slurm/qos) as it has a higher priority by adding:
+```
+--qos=debug
+```
+but you are limited to one job and for 1 hour. 
+
+If you have access to other partitions and QOSs, you can specify them with `--partition=PART --qos=QOS`.
+
+
 ### 4.2 File System & Storage 
 
 The home directory in any NCCS platform is quite small and is regularly backed up.
