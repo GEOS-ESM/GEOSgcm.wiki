@@ -7,7 +7,11 @@ A description of `discover is available at:
 
   [Using Discover](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover)
 
-  If you do not already have an account, please send an email to NCCS Support: `support at nccs dot nasa dot gov`
+If you do not already have an account, please send an email to NCCS Support: `support at nccs dot nasa dot gov`
+
+Per that page:
+
+> The Discover cluster is the main compute cluster for processing batch jobs requiring significant compute resources. It consists of several scalable compute units (SCUs) that offer a variety of processor types. There are a variety of nodes dedicated to batch computing and interactive data analysis.
 
 
 ## 2 Logging in to NCCS
