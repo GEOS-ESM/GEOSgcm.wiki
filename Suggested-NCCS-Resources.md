@@ -32,6 +32,8 @@ password: YOUR_NCCS_PASSWORD
 
 We recommend that you check the [Bastion Host](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host) webpage to verify that you properly completed this step.
 
+_**NOTE**_: If you do not have an RSA token yet and only have a PIV card, use the [suggested SSH config below](https://github.com/GEOS-ESM/GEOSgcm/wiki/Suggested-NCCS-Resources#33-suggested-sshconfig-for-nccs) and that will then set things up for SSH to use a PIV card.
+
 ## 3 Initial Steps on `discover`
 
 The webpage [Logging-In & Passwords](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in) gives more details on the steps presented here,
