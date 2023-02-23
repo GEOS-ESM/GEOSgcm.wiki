@@ -1,4 +1,5 @@
-1. Identify atmosphere and sea ice restarts, for e.g., `/nfs3m/archive/sfa_cache04/users/g06/ehackert/GEOS5.0/eh025/restarts/Y2021/restarts.e20210630_00z.tar`
+## 1 Atmosphere and Sea Ice Restart
+Identify atmosphere and sea ice restarts, for e.g., `/nfs3m/archive/sfa_cache04/users/g06/ehackert/GEOS5.0/eh025/restarts/Y2021/restarts.e20210630_00z.tar`
 
 If the file is archived, `demigrate` it:
 ```
@@ -15,9 +16,16 @@ and suffix in names of restart files:
 ```
 rename .e20210630_00z.Icarus-3_3_p2.a180x1080_o1440x1080.newtile_CF0180x6C_DE0360xPE0180.nc4 '' *.e20210630_00z.Icarus-3_3_p2.a180x1080_o1440x1080.newtile_CF0180x6C_DE0360xPE0180.nc4
 ```
-3. Create a `cap_restart` that records the date of the restarts, format is: has `yyyymmdd hhmmss`.
 
-4. Run `GEOSgcm/install/bin/remap_restarts.py` from your [build](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-build), or use following sample template.
+## 2 `cap_retart`
+Create a `cap_restart` that records the date of the restarts in the format (in one line):
+
+```
+yyyymmdd hhmmss
+```
+
+## 3 Run the Remap Script
+Run `GEOSgcm/install/bin/remap_restarts.py` from your [build](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-build), or use following sample template.
 ```
 #
 # This template file can be filled with questionary or manually
@@ -79,7 +87,8 @@ slurm:
 - Set modules: `source .../GEOSgcm/@env/g5_modules`
 - Use the ⬆️ template as `.../GEOSgcm/install/bin/remap_restarts.py -c remap_params.yaml`
 
-5. Once all (atmosphere and sea ice) restarts have been generated, copy them to the experiment location and [run](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-run). 
+## 4 Copy the Restart Files in the Experiment Directory
+Once all (atmosphere and sea ice) restarts have been generated, copy them to the experiment location and [run](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-run). 
 If MOM6 ocean is starting from climatology, use [this](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml). Otherwise provide restarts and again, follow instructions provided [here](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml) to properly configure.
 
 

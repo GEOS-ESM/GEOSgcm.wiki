@@ -2,14 +2,14 @@
 The GEOSgcm model can output data directly on the Cubed-Sphere grid via the MAPL History component. Users have multiple options to convert this data to a lat-lon grid if they prefer to interact with the data in that manner. This will lay out all available options to users both on NASA HPC clusters. 
 
 ## MAPL Option
-As part of the build of the GEOSgcm fixture, the MAPL library is built which contains a utility to convert GEOS Cubed-Sphere data to Lat-Lon. This does require MPI so it must be run on a compute node at NCCS or NAS if you are at those centers. The directions for use can be found here: https://github.com/GEOS-ESM/MAPL/wiki/Regrid_Util.x-User-Guide
+As part of the build of the GEOSgcm fixture, the MAPL library is built which contains a utility to convert GEOS Cubed-Sphere data to Lat-Lon. This does require MPI so it must be run on a compute node at NCCS or NAS if you are at those centers. The directions for use can be found in the [Regrid_Util.x User Guide](https://github.com/GEOS-ESM/MAPL/wiki/Regrid_Util.x-User-Guide).
 
 ## ESMF Regridding tools
 The Cubed-Sphere output can also be regridded using python, ESMF and the NCO utilities.
 
 If you are at NCCS or NAS a python with the proper modules installed and the needed utilities can be found in several ways. If you have built GEOS, then sourcing `g5_modules` will be sufficient to load a python that will work and get the ESMF and NCO in your path. From there you can run the python utilities described below.
 
-If you do have not have a checkout of GEOS or do not want to checkout GEOS, you can directly use Baselibs by checking out the GEOS_env repository that is part of the GEOS-ESM at https://github.com/GEOS-ESM/ESMA_env.git. This will put you on the main branch and there should a `g5_modules` file there you can source that will load the necessary modules at either NCCS or NAS.
+If you do have not have a checkout of GEOS or do not want to checkout GEOS, you can directly use Baselibs by checking out the `GEOS_env` repository that is part of the [GEOS-ESM repository](https://github.com/GEOS-ESM/ESMA_env.git). This will put you on the main branch and there should a `g5_modules` file there you can source that will load the necessary modules at either NCCS or NAS.
 
 For either of the two methods above you will need to run this on a compute node given the way Baselibs is built.
 
@@ -23,9 +23,14 @@ Once you have sourced a g5_modules and have the tools needed in your path, we ha
 * running ncks to clean up unnecessary variables in the output.
 * cleaning up temporary files
 
-These python utilities can be obtained here by cloning the following repository:
-https://github.com/GMAO-SI-Team/regridding-tools.git
-Once you have cloned this you will find multiple python utilities, but the one you should use is `convert_tool.py` which given an input file will perform the required steps to obtain a lat-lon version of the file.
+These Python utilities can be obtained here by cloning the following repository:
+
+```
+git clone https://github.com/GMAO-SI-Team/regridding-tools.git
+```
+
+
+Once you have cloned this you will find multiple Python utilities, but the one you should use is `convert_tool.py` which given an input file will perform the required steps to obtain a lat-lon version of the file.
 
 The tool has the following options:
 

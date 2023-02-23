@@ -1,8 +1,7 @@
-All remain same as in the [sample files](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files), except following `AGCM.rc`, i.e., the atmospheric model set up is similar to the atmosphere in [GMAO forward processing (FP) atmosphere-only model](https://gmao.gsfc.nasa.gov/weather_prediction/) while it _replays_ to [MERRA-2](https://gmao.gsfc.nasa.gov/reanalysis/MERRA-2/) reanalysis.
+All remain same as in the [sample files](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files), except the `AGCM.rc` file, i.e., the atmospheric model set up is similar to the atmosphere in [GMAO forward processing (FP) atmosphere-only model](https://gmao.gsfc.nasa.gov/weather_prediction/) while it _replays_ to [MERRA-2](https://gmao.gsfc.nasa.gov/reanalysis/MERRA-2/) reanalysis.
 
 
 ```
-
 # Atmospheric Model Configuration Parameters
 # ------------------------------------------
            NX: 10
