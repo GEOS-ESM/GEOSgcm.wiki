@@ -74,11 +74,18 @@ The instructions to obtain, build, and run the GEOS GCM can be found in the [mai
 
 #### 3.1.1 Shell configuration
 
-Users are recommended to add the following lines to their shell start up files. For users of bash, we recommend adding to `.bashrc`:
+Users are recommended to configure their shell start up files as below. For users of bash, for `.bashrc`:
 
 ```bash
 umask 0022
 ulimit -s unlimited
+
+# Run things in this if-block only if we're in an interactive shell
+if [[ $- == *i* ]]
+then
+   # Put any module use or other module commands here
+   ...
+fi
 ```
 
 and for users of `csh` or `tcsh` we recommend adding to `.cshrc` or `.tcshrc`:
@@ -86,7 +93,17 @@ and for users of `csh` or `tcsh` we recommend adding to `.cshrc` or `.tcshrc`:
 ```csh
 umask 0022
 limit stacksize unlimited
+
+# Run things in this if-block only if we are in an interactive shell
+if ($?prompt) then
+   # Put any module use or other module commands here
+   ...
+endif
 ```
+
+In the above codes, we run `umask 0022` and the `limit/ulimit` calls at all times and these are safe. The `umask 0022` tells the shell to make all files and directories default readable. The `limit/ulimit` calls set the stacksize to `unlimited` which is needed by GEOS.
+
+Finally, you'll see an if-block, this block is used for things you'd like in bash or tcsh, but that should *only* be done if in an interactive shell. You *never* want to run any `module` commands in a non-interactive shell as it can have bad side-effects on scripts, other commands, etc.
 
 #### 3.1.2 Load Build Modules (at NASA or other systems)
 
