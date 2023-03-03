@@ -10,7 +10,7 @@ This page will point users of the GEOS GCM to documentation designed to help use
 
 The GEOS GCM is made of up of variety of gridded components linked together by an infrastructure layer called MAPL based on ESMF. The model is  based on a "fixture" which is a base repository which contains the necessary CMake and control files to build the model.
 
-#### 1.2 `mepo`
+### 1.2 `mepo`
 
 The GEOS GCM uses a Python utility called [mepo](https://github.com/GEOS-ESM/mepo/) to manage **m**ultiple git r**epo**sitories instead of using other technologies like Git submodules. `mepo` uses a YAML file that provides a list of components (and their versions) that are required for a particular configuration of GEOS GCM.
 
@@ -21,11 +21,11 @@ To learn more about `mepo`, consult the following links:
 * [Suggested workflow for Science development](https://github.com/GEOS-ESM/mepo/wiki/Workflow:-Science-Development)
 * [Presentation about mepo](https://github.com/GEOS-ESM/mepo/wiki/files/MEPO-2020Nov19.pptx)
 
-#### 1.3 Fixtures
+### 1.3 Fixtures
 
 A "fixture" is what we call the "base" of the GEOS GCM. This repository, GEOSgcm, is the "fixture" for the GEOS GCM. If you clone it with git, you'll see that is it very light and there is no real source code. Instead, it is mainly just CMake code as well as an important file: [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml). This YAML file is what controls how our model is laid out and what it consists of.
 
-#### 1.4 Components
+### 1.4 Components
 
 The main components of GEOS are other repositories in the GEOS-ESM GitHub organization. Examples include:
 
@@ -323,6 +323,15 @@ This will install to a directory parallel to your `build` directory. If you pref
 -DCMAKE_INSTALL_PREFIX=<path>
 ```
 and CMake will install there.
+
+###### Debug Version of GEOS GCM
+
+To obtain a debug version, you can should add: 
+```
+-DCMAKE_BUILD_TYPE=Debug
+```
+which will build with debugging flags. 
+
 
 ###### Create and install source tarfile
 
