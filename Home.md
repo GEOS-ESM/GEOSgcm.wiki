@@ -62,7 +62,7 @@ In general, GEOS is supported at the [NASA Center for Climate Simulation (NCCS)]
 * [Suggested NCCS Resources](Suggested-NCCS-Resources)
 * [Suggested NAS Resources](Suggested-NAS-Resources)
 
-#### Containerized GEOS
+### Containerized GEOS
 
 GEOS does currently build Docker containers with each release, but this is still slightly unsupported and is more in a testing/experimental page. If you need information about this, please contact the SI Team. 
 
@@ -105,7 +105,7 @@ In the above codes, we run `umask 0022` and the `limit/ulimit` calls at all time
 
 Finally, you'll see an if-block, this block is used for things you'd like in bash or tcsh, but that should *only* be done if in an interactive shell. You *never* want to run any `module` commands in a non-interactive shell as it can have bad side-effects on scripts, other commands, etc.
 
-#### 3.1.2 Load Build Modules (at NASA or other systems)
+#### 3.1.3 Load Build Modules (at NASA or other systems)
 
 In your `.bashrc` or `.tcshrc` or other rc file add a line:
 
@@ -150,6 +150,15 @@ For developers of GEOS, the SSH git protocol is recommended as it can avoid some
 [two-factor authentication
 (2FA)](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa)
 is enabled on GitHub.
+
+#### Git Configuration
+
+Before you use git to make changes to the model, you should make sure you have git itself set up to sign commits correctly. Please run:
+```
+git config --global user.name "First Last"
+git config --global user.email "email@domain.com"
+```
+Note, the email address you set above should be an address your GitHub account knows. You can follow [this page](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/adding-an-email-address-to-your-github-account) to add emails to your GitHub account.
 
 #### SSH
 
