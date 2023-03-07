@@ -17,7 +17,7 @@ After you [setup an AMIP experiment](Setting-up-an-AMIP-Experiment), you will ha
 * `regress/` -- contains scripts for doing regression testing of model
 * `src` -- directory with a tarball of the model version's source code
 
-## 1 Environment Setting
+## Environment Setting
 Before running the model, there is some more setup to be completed.  The run scripts need some environment variables set in `~/.cshrc` (regardless of which login shell you use -- the GEOS scripts use `csh`).  Here are the minimum contents of a `.cshrc`:
 ```
  umask 0022
@@ -26,20 +26,107 @@ Before running the model, there is some more setup to be completed.  The run scr
 ```
 The `umask 0022` is not strictly necessary, but it will make the various files readable to others, which will facilitate data sharing and user support.  Your home directory `~/$USER` is also inaccessible to others by default; running `chmod 755 ~` is helpful.
 
-## 2 Get the Restart Files
+## Get the Restart Files
 Copy the restart (initial condition) files and associated `cap_restart` into `EXPDIR`.  For the example from our [setting up page](Setting-up-an-AMIP-Experiment), we chose `c48`. You can get an arbitrary set of restarts by copying the contents of the directory: 
 
 ```
 /discover/nobackup/mathomp4/Restarts-J10/nc4/Reynolds/c48
 ```
-containing 2-degree cubed sphere restarts from April 14, 2000, and their corresponding `cap_restart`.  
+containing 2-degree cubed sphere restarts and their corresponding `cap_restart` which has:
+```
+20000414 210000
+```
+which says they are for 2000-04-14 at 21z. 
 
-## 3 Set the Begin/End Dates
-First create the `cap_restart` file that has one line containing the starting date for your experiment, in the format:
+NOTE: You should *NOT* use these for science as they are more for testing. If you wish to create your own restarts, you can use [`remap_restarts.py`](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts.py). If you do that, you'll need to rename there restarts and provide a `cap_restart` file.
+
+The model *requires* the following restarts:
+```
+catch_internal_rst
+fvcore_internal_rst
+lake_internal_rst
+landice_internal_rst
+moist_internal_rst
+openwater_internal_rst
+pchem_internal_rst
+seaicethermo_internal_rst
+```
+everything else can be bootstrapped.
+
+### Restart names
+
+When you run `remap_restarts.py`, you'll get files like with names possibly like:
+```
+C48c.fvcore_internal_rst.20000414_21z.nc4
+C48c.moist_internal_rst.20000414_21z.nc4
+...
+```
+
+where the first field (here, `C48c`) might be different and the datestamp might be for a different `yyyymmdd_hhz` as well. But, GEOSgcm expects restarts to be named like:
+```
+fvcore_internal_rst
+moist_internal_rst
+...
+```
+as specified in `AGCM.rc`:
+```
+DYN_INTERNAL_RESTART_FILE:              fvcore_internal_rst
+...
+MOIST_INTERNAL_RESTART_FILE:            moist_internal_rst
+```
+
+### cap_restart
+
+The `cap_restart` file that has one line containing the starting date for your experiment, in the format:
 ```
 yyyymmdd hhmmss
 ```
-To provide the end date, edit the `CAP.rc` file to set the `END_DATE` variable. 
+which should be set to the date of your restarts.
+
+## Edit CAP.rc
+
+In `CAP.rc` you'll see many configuration settings, but only these are usually edited (here is an example)
+
+```
+END_DATE:     29990302 210000
+JOB_SGMT:     00000015 000000
+NUM_SGMT:     20
+HEARTBEAT_DT:       900
+```
+
+These four fields are in general:
+
+* `END_DATE`: Date to end the run (yyyymmdd hhmmss)
+* `JOB_SGMT`: How long each segment of the run is (yyyymmdd hhmmss)
+* `NUM_SGMT`: How many segments to run in this submission
+* `HEARTBEAT_DT`: The time step of the model in seconds
+
+Without changes, `gcm_run.j` will run `NUM_SGMT` of segments of `JOB_SGMT` lengths per batch submission and then will resubmit itself until `END_DATE` is reached.
+
+So, if you'd instead like to run for just one day, you can set `NUM_SGMT: 1`, `JOB_SGMT: 00000001 000000` and `END_DATE` to the end date.
+
+### BEG_DATE
+
+In `CAP.rc` you'll also see `BEG_DATE`. Do not touch this. GEOSgcm is fine with not having an "exact" beginning date of a run. Your `cap_restart` is what *really* tells the model when your restarts are good for and when to start.
+
+### Exiting script before postprocessing
+
+Above we said you might want to run for a single day for testing. One other edit that can be useful is in `gcm_run.j`. In that script you'll see:
+
+```
+  $RUN_CMD $TOTAL_PES $GEOSEXE $IOSERVER_OPTIONS $IOSERVER_EXTRA --logging_config 'logging.yaml'
+...
+if( -e EGRESS ) then
+   set rc = 0
+else
+   set rc = -1
+endif
+echo GEOSgcm Run Status: $rc
+if ( $rc == -1 ) exit -1
+```
+The first line is the actual run command of `GEOSgcm.x`, and then we look for an `EGRESS` file which `GEOSgcm.x` produces at a successful completion.
+
+If you are testing and only care about running GEOSgcm and none of the subsequent post processing, you can put an `exit` after this code to tell the script to just stop here.
 
 ## Submit the Job
 
