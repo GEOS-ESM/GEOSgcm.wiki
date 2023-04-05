@@ -18,6 +18,7 @@ After you [setup an AMIP experiment](Setting-up-an-AMIP-Experiment), you will ha
 * `src` -- directory with a tarball of the model version's source code
 
 ## Environment Setting
+
 Before running the model, there is some more setup to be completed.  The run scripts need some environment variables set in `~/.cshrc` (regardless of which login shell you use -- the GEOS scripts use `csh`).  Here are the minimum contents of a `.cshrc`:
 ```
  umask 0022
@@ -149,7 +150,25 @@ tail -f slurm-JOBID.out
 `JOBID` being returned by the `sbatch` command and displayed with `squeue`.  
 
 Jobs can be killed with: 
-```scancel JOBID
+```
+scancel JOBID
 ```
 
 At NAS, you submit the job with `qsub gcm_run.j`. You can keep track of it with `qstat`, and jobs can be killed with `qdel JOBID`.
+
+## Running a Replay Experiment
+
+If you would like to replay to MERRA2, you should open up `AGCM.rc` and find the 4 lines that start with `#M2`:
+```
+#M2 REPLAY_ANA_EXPID:   MERRA-2
+#M2 REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/merra2/data
+#M2 REPLAY_MODE: Regular
+#M2 REPLAY_FILE: ana/MERRA2_all/Y%y4/M%m2/MERRA2.ana.eta.%y4%m2%d2_%h2z.nc4
+```
+and remove the `#M2`:
+```
+    REPLAY_ANA_EXPID:   MERRA-2
+    REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/merra2/data
+    REPLAY_MODE: Regular
+    REPLAY_FILE: ana/MERRA2_all/Y%y4/M%m2/MERRA2.ana.eta.%y4%m2%d2_%h2z.nc4
+```
