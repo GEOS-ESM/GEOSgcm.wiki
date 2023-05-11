@@ -151,6 +151,18 @@ For developers of GEOS, the SSH git protocol is recommended as it can avoid some
 (2FA)](https://docs.github.com/en/github/authenticating-to-github/securing-your-account-with-two-factor-authentication-2fa)
 is enabled on GitHub.
 
+#### Obtaining a GitHub Account
+
+If you do not yet have a GitHub account and wish to develop GEOS, you will need to [sign up for one](https://docs.github.com/en/get-started/signing-up-for-github/signing-up-for-a-new-github-account). We recommend a username that "maps" to you if possible. For example, if your NASA AUID is `jdoe` try for `jdoe` at GitHub. But any username will work and we *highly* recommend you add your full name to your profile so that it can be easily looked for when using GitHub.
+
+Note that GEOS-ESM requires users to have [two-factor authentication enabled](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa) on GitHub for security reasons.
+
+#### Being added to GEOS-ESM (NASA only)
+
+If you are a NASA employee, you will also need to be added to the GEOS-ESM team so you can have write permissions to the GEOS-ESM repos. To obtain this, please send an email to the SI Team at `siteam at gmao.gsfc.nasa.gov` with your name and GitHub username.
+
+Note that at the moment non-NASA contributors to GEOS should use forks to contribute.
+
 #### Git Configuration
 
 Before you use git to make changes to the model, you should make sure you have git itself set up to sign commits correctly. Please run:
