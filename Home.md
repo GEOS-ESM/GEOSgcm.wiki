@@ -1,3 +1,4 @@
+### If you need additional help after reading this document, please contact the SI Team at `siteam at gmao.gsfc.nasa.gov`
 
 This document provides an overview of GEOS GCM by describing a basic structure of the code, presentaing the supported computing environments where it is used, and how to obtain, compile and run it.
 
