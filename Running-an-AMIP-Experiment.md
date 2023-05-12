@@ -129,6 +129,12 @@ The first line is the actual run command of `GEOSgcm.x`, and then we look for an
 
 If you are testing and only care about running GEOSgcm and none of the subsequent post processing, you can put an `exit` after this code to tell the script to just stop here.
 
+## HISTORY.rc
+
+A very good and complete document describing the History Component and the structure of the `HISTORY.rc` file can be found here:
+
+https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component
+
 ## Submit the Job
 
 The script you submit, `gcm_run.j`, should be ready to go as is.  
