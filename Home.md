@@ -86,7 +86,15 @@ ulimit -s unlimited
 # Run things in this if-block only if we're in an interactive shell
 if [[ $- == *i* ]]
 then
-   # Put any module use or other module commands here
+
+   # Only put module use or other module commands here
+
+   # The below lines are to get the SI Team maintained modulefiles. 
+   # Remove #NCCS if at NCCS and #NAS if at NAS
+   #NCCS module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
+   #NAS module use -a /nobackup/gmao_SIteam/modulefiles
+   module load GEOSenv
+
    ...
 fi
 ```
@@ -99,18 +107,26 @@ limit stacksize unlimited
 
 # Run things in this if-block only if we are in an interactive shell
 if ($?prompt) then
-   # Put any module use or other module commands here
+
+   # Only put module use or other module commands here
+
+   # The below lines are to get the SI Team maintained modulefiles. 
+   # Remove #NCCS if at NCCS and #NAS if at NAS
+   #NCCS module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
+   #NAS module use -a /nobackup/gmao_SIteam/modulefiles
+   module load GEOSenv
+
    ...
 endif
 ```
 
 In the above codes, we run `umask 0022` and the `limit/ulimit` calls at all times and these are safe. The `umask 0022` tells the shell to make all files and directories default readable. The `limit/ulimit` calls set the stacksize to `unlimited` which is needed by GEOS.
 
-Finally, you'll see an if-block, this block is used for things you'd like in bash or tcsh, but that should *only* be done if in an interactive shell. You *never* want to run any `module` commands in a non-interactive shell as it can have bad side-effects on scripts, other commands, etc.
+Finally, you'll see an if-block, this block is used for things you'd like in bash or tcsh, but that should *only* be done if in an interactive shell. You _**never**_ want to run any `module` commands in a non-interactive shell as it can have bad side-effects on scripts, other commands, etc. We've added some lines for loading our [SI Team maintained modulefiles](https://github.com/GEOS-ESM/GEOSgcm/wiki#313-load-build-modules-at-nasa-or-other-systems) and a [`GEOSenv` metamodule](https://github.com/GEOS-ESM/GEOSgcm/wiki#geosenv) in this block.
 
 #### 3.1.3 Load Build Modules (at NASA or other systems)
 
-In your `.bashrc` or `.tcshrc` or other rc file add a line:
+In your `.bashrc` or `.tcshrc` or other rc file add a line _**in the interactive-only section**_ (as shown above):
 
 ##### NCCS
 ```
@@ -131,7 +147,7 @@ part of running `module avail` but if not, they are in:
 module use -a /ford1/share/gmao_SIteam/modulefiles
 ```
 
-Also do this in any interactive window you have. This allows you to get module files needed to correctly checkout and build the model.
+You can also run this in any interactive window you have, or just re-`source` your rc file. This allows you to get module files needed to correctly checkout and build the model.
 
 #### GEOSenv
 
@@ -140,7 +156,7 @@ At NASA centers, we maintain a module, `GEOSenv` which provided more recent `git
 module load GEOSenv
 ```
 
-NOTE: It is *not* recommended to add this to `.bashrc` or `.tcshrc` unless it is done *ONLY* with interactive shells. Running `module load` commands in shell startup files can have adverse effects otherwise.
+Again, as above, you should *only* add this to `.bashrc` or `.tcshrc` in the interactive-only block. Running `module load` commands in shell startup files can have adverse effects otherwise.
 
 ### 3.2 Obtaining (Cloning) the Model
 
