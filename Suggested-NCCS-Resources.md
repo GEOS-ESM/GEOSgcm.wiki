@@ -48,6 +48,7 @@ Users have the ability to `ssh` or `scp` within the NCCS systems without typing 
 From your home directory on `discover`, create a new authorized_keys by typing:
 
 ```
+mkdir -p $HOME/.ssh
 chmod 0700 $HOME/.ssh
 cd $HOME/.ssh
 ssh-keygen
