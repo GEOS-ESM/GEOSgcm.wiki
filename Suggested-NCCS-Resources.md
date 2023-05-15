@@ -78,9 +78,12 @@ cat $HOME/.ssh/id_rsa.pub.discover >> $HOME/.ssh/authorized_keys
 exit
 ```
 
-### 3.3 Suggested `.ssh/config` for NCCS
+### 3.3 Suggested `.ssh/config` for access to NCCS
 
-Still on `discover`, edit the file file `$HOME/.ssh/config` to include (change `<USERNAME>` to your username):
+Below is the recommended settings for `.ssh/config` on the system you use to access discover (i.e., the system you run `ssh discover` from).
+
+Edit your local `.ssh/config` to have:
+
 ```
 Host github.com
    ForwardX11 no
@@ -110,6 +113,8 @@ host discover discover?? discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov datapo
    ServerAliveInterval 30
    PKCS11Provider      /usr/lib/ssh-keychain.dylib
 ```
+
+This config is equivalent to the ["Direct Mode" of SSH access to NCCS discussed here](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host).
 
 Now you have the initial settings to proper use `discover` to run your GEOS related applications.
 
