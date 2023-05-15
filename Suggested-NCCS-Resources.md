@@ -30,9 +30,45 @@ host: discover
 password: YOUR_NCCS_PASSWORD
 ```
 
-We recommend that you check the [Bastion Host](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host) webpage to verify that you properly completed this step.
+### 2.1 Suggested `.ssh/config` for access to NCCS
 
-_**NOTE**_: If you do not have an RSA token yet and only have a PIV card, use the [suggested SSH config below](https://github.com/GEOS-ESM/GEOSgcm/wiki/Suggested-NCCS-Resources#33-suggested-sshconfig-for-nccs) and that will then set things up for SSH to use a PIV card.
+Below are the recommended settings for `.ssh/config` on the system you use to access discover (i.e., the system you run `ssh discover` from).
+
+Edit your local `.ssh/config` to have:
+
+```
+Host github.com
+   ForwardX11 no
+
+Host *
+   ForwardX11 yes
+   ForwardX11Trusted yes
+   ForwardX11Timeout 500h
+   ServerAliveInterval 30
+
+Host login.nccs.nasa.gov
+   User <USERNAME>
+   ForwardX11 yes
+   ForwardX11Trusted yes
+   ForwardX11Timeout 500h
+   ServerAliveInterval 30
+   PKCS11Provider /usr/lib/ssh-keychain.dylib
+
+host discover discover?? discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov dataportal.nccs.nasa.gov adapt.nccs.nasa.gov
+   User                <USERNAME>
+   LogLevel            Quiet
+   ProxyCommand        ssh -l <USERNAME> login.nccs.nasa.gov direct %h
+   ForwardX11          yes
+   ForwardX11Trusted   yes
+   ForwardX11Timeout   500h
+   Protocol            2
+   ServerAliveInterval 30
+   PKCS11Provider      /usr/lib/ssh-keychain.dylib
+```
+
+This config is equivalent to the ["PIV SSH" style SSH access to NCCS discussed here](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host).
+
+_**NOTE**_: If you do not have a PIV card and only an RSA token, *REMOVE* the `PKCS11Provider` lines above as they are for PIV access.
 
 ## 3 Initial Steps on `discover`
 
