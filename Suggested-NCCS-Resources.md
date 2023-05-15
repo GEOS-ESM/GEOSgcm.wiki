@@ -32,9 +32,9 @@ password: YOUR_NCCS_PASSWORD
 
 ### 2.1 Suggested `.ssh/config` for access to NCCS
 
-Below are the recommended settings for `.ssh/config` on the system you use to access discover (i.e., the system you run `ssh discover` from).
+Below are the recommended settings for `.ssh/config` on the system you use to access discover (i.e., the system you ran `ssh login.nccs.nasa.gov` from above).
 
-Edit your local `.ssh/config` to have:
+Edit your local `.ssh/config` to have the below substituting your NCCS AUID for `<USERNAME>`:
 
 ```
 Host github.com
@@ -66,7 +66,7 @@ host discover discover?? discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov datapo
    PKCS11Provider      /usr/lib/ssh-keychain.dylib
 ```
 
-This config is equivalent to the ["PIV SSH" style SSH access to NCCS discussed here](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host).
+This config is equivalent to the ["PIV SSH" style SSH access to NCCS discussed here](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host). If all works, you should no longer need to go through `login.nccs.nasa.gov` but can do `ssh discover`
 
 _**NOTE**_: If you do not have a PIV card and only an RSA token, *REMOVE* the `PKCS11Provider` lines above as they are for PIV access.
 
@@ -114,11 +114,9 @@ cat $HOME/.ssh/id_rsa.pub.discover >> $HOME/.ssh/authorized_keys
 exit
 ```
 
-### 3.3 Suggested `.ssh/config` for access to NCCS
+### 3.3 Suggested `.ssh/config` for NCCS
 
-Below is the recommended settings for `.ssh/config` on the system you use to access discover (i.e., the system you run `ssh discover` from).
-
-Edit your local `.ssh/config` to have:
+Below are the recommended settings for `.ssh/config` on discover:
 
 ```
 Host github.com
@@ -129,28 +127,7 @@ Host *
    ForwardX11Trusted yes
    ForwardX11Timeout 500h
    ServerAliveInterval 30
-
-Host login.nccs.nasa.gov
-   User <USERNAME>
-   ForwardX11 yes
-   ForwardX11Trusted yes
-   ForwardX11Timeout 500h
-   ServerAliveInterval 30
-   PKCS11Provider /usr/lib/ssh-keychain.dylib
-
-host discover discover?? discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov dataportal.nccs.nasa.gov adapt.nccs.nasa.gov
-   User                <USERNAME>
-   LogLevel            Quiet
-   ProxyCommand        ssh -l <USERNAME> login.nccs.nasa.gov direct %h
-   ForwardX11          yes
-   ForwardX11Trusted   yes
-   ForwardX11Timeout   500h
-   Protocol            2
-   ServerAliveInterval 30
-   PKCS11Provider      /usr/lib/ssh-keychain.dylib
 ```
-
-This config is equivalent to the ["Direct Mode" of SSH access to NCCS discussed here](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host).
 
 Now you have the initial settings to proper use `discover` to run your GEOS related applications.
 
