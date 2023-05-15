@@ -34,7 +34,7 @@ password: YOUR_NCCS_PASSWORD
 
 Below are the recommended settings for `.ssh/config` on the system you use to access discover (i.e., the system you ran `ssh login.nccs.nasa.gov` from above).
 
-Edit your local `.ssh/config` to have the below substituting your NCCS AUID for `<USERNAME>`:
+Edit your local `.ssh/config` (or create the file, if you don't have one) to have the below substituting your NCCS AUID for `<USERNAME>`:
 
 ```
 Host github.com
