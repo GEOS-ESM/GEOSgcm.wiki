@@ -214,6 +214,17 @@ Again, as above, you should *only* add this to `.bashrc` or `.tcshrc` in the int
 
 ### 3.2 Obtaining (Cloning) the Model
 
+---
+
+NOTE: If you are at NCCS or NAS, you *cannot* build GEOSgcm in your home directory; GEOS will exceed your quota quite quickly.  You must build in somewhere like `$NOBACKUP` which has a larger disk quota. For more informations see:
+
+* [NCCS - Quota](https://www.nccs.nasa.gov/nccs-users/instructional/using-mass-storage/monitor-data/quota)
+* [NAS - Quota](https://www.nas.nasa.gov/hecc/support/kb/quota-policy-on-disk-space-and-files_156.html)
+
+
+
+---
+
 On GitHub, there are three ways to clone the model: SSH, HTTPS, or GitHub CLI.
 The first two are "git protocols" which determine how `git` communicates with
 GitHub (either through https or ssh). The latter is a CLI that uses either ssh or
@@ -344,11 +355,6 @@ Regardless of the cloning method you use, you will get the directory `GEOSgcm/`.
 
 ### 3.3 Building the Code
 
-NOTE: If you are at NCCS or NAS, you *cannot* build GEOSgcm in your home directory; GEOS will exceed your quota quite quickly.  You must build in somewhere like `$NOBACKUP` which has a larger disk quota. For more informations see:
-
-* [NCCS - Quota](https://www.nccs.nasa.gov/nccs-users/instructional/using-mass-storage/monitor-data/quota)
-* [NAS - Quota](https://www.nas.nasa.gov/hecc/support/kb/quota-policy-on-disk-space-and-files_156.html)
-
 To build build the model, you need to first go to the `GEOSgcm/` directory:
 ```
 cd GEOSgcm
@@ -356,7 +362,7 @@ cd GEOSgcm
 
 #### 3.3.1 Single Step Building of the Model
 
-Fromthe head node, run the `parallel_build.csh` script:
+From the head node, run the `parallel_build.csh` script:
 ```
 ./parallel_build.csh
 ```
