@@ -77,7 +77,11 @@ The instructions to obtain, build, and run the GEOS GCM can be found in the [mai
 
 #### 3.1.1 Shell configuration
 
-Users are recommended to configure their shell start up files as below. For users of bash, for `.bashrc`:
+Users are recommended to configure their shell start up files as below.
+
+<details>
+
+<summary>Recommended .bashrc for NCCS</summary>
 
 ```bash
 umask 0022
@@ -89,17 +93,41 @@ then
 
    # Only put module use or other module commands here
 
-   # The below lines are to get the SI Team maintained modulefiles. 
-   # Remove #NCCS if at NCCS and #NAS if at NAS
-   #NCCS module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
-   #NAS module use -a /nobackup/gmao_SIteam/modulefiles
+   module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
    module load GEOSenv
 
    ...
 fi
 ```
 
-and for users of `csh` or `tcsh` we recommend adding to `.cshrc` or `.tcshrc`:
+</details>
+
+<details>
+
+<summary>Recommended .bashrc for NAS</summary>
+
+```bash
+umask 0022
+ulimit -s unlimited
+
+# Run things in this if-block only if we're in an interactive shell
+if [[ $- == *i* ]]
+then
+
+   # Only put module use or other module commands here
+
+   module use -a /nobackup/gmao_SIteam/modulefiles
+   module load GEOSenv
+
+   ...
+fi
+```
+
+</details>
+
+<details>
+
+<summary>Recommended .tcshrc for NCCS</summary>
 
 ```csh
 umask 0022
@@ -110,15 +138,37 @@ if ($?prompt) then
 
    # Only put module use or other module commands here
 
-   # The below lines are to get the SI Team maintained modulefiles. 
-   # Remove #NCCS if at NCCS and #NAS if at NAS
-   #NCCS module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
-   #NAS module use -a /nobackup/gmao_SIteam/modulefiles
+   module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
    module load GEOSenv
 
    ...
 endif
 ```
+
+</details>
+
+<details>
+
+<summary>Recommended .tcshrc for NAS</summary>
+
+
+```csh
+umask 0022
+limit stacksize unlimited
+
+# Run things in this if-block only if we are in an interactive shell
+if ($?prompt) then
+
+   # Only put module use or other module commands here
+
+   module use -a /nobackup/gmao_SIteam/modulefiles
+   module load GEOSenv
+
+   ...
+endif
+```
+
+</details>
 
 In the above codes, we run `umask 0022` and the `limit/ulimit` calls at all times and these are safe. The `umask 0022` tells the shell to make all files and directories default readable. The `limit/ulimit` calls set the stacksize to `unlimited` which is needed by GEOS.
 
