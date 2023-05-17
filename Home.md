@@ -218,10 +218,12 @@ Again, as above, you should *only* add this to `.bashrc` or `.tcshrc` in the int
 
 NOTE: If you are at NCCS or NAS, you *cannot* build GEOSgcm in your home directory; GEOS will exceed your quota quite quickly.  You must build in somewhere like `$NOBACKUP` which has a larger disk quota. For more informations see:
 
-* [NCCS - Quota](https://www.nccs.nasa.gov/nccs-users/instructional/using-mass-storage/monitor-data/quota)
-* [NAS - Quota](https://www.nas.nasa.gov/hecc/support/kb/quota-policy-on-disk-space-and-files_156.html)
-
-
+* NCCS
+  * [Quota](https://www.nccs.nasa.gov/nccs-users/instructional/using-mass-storage/monitor-data/quota)
+  * [File Systems](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover/file-system-storage)
+* NAS
+  * [Quota](https://www.nas.nasa.gov/hecc/support/kb/quota-policy-on-disk-space-and-files_156.html)
+  * [Nobackup](https://www.nas.nasa.gov/hecc/support/kb/how-do-i-find-my-nobackup-(scratch)-directory_401.html)
 
 ---
 
