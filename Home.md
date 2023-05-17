@@ -343,6 +343,12 @@ you choose.
 Regardless of the cloning method you use, you will get the directory `GEOSgcm/`.
 
 ### 3.3 Building the Code
+
+NOTE: If you are at NCCS or NAS, you *cannot* build GEOSgcm in your home directory; GEOS will exceed your quota quite quickly.  You must build in somewhere like `$NOBACKUP` which has a larger disk quota. For more informations see:
+
+* [NCCS - Quota](https://www.nccs.nasa.gov/nccs-users/instructional/using-mass-storage/monitor-data/quota)
+* [NAS - Quota](https://www.nas.nasa.gov/hecc/support/kb/quota-policy-on-disk-space-and-files_156.html)
+
 To build build the model, you need to first go to the `GEOSgcm/` directory:
 ```
 cd GEOSgcm
