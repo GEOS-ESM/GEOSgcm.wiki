@@ -357,7 +357,7 @@ Regardless of the cloning method you use, you will get the directory `GEOSgcm/`.
 
 ### 3.3 Building the Code
 
-To build build the model, you need to first go to the `GEOSgcm/` directory:
+To build the model, you need to first go to the `GEOSgcm/` directory:
 ```
 cd GEOSgcm
 ```
