@@ -239,7 +239,7 @@ ssh-keygen -t rsa -b 4096
 
 <details>
 
-<summary>Create and Use New RSA Key
+<summary>Create and Use New RSA Key</summary>
 
 In this method, we will make a new RSA key and use that
 
