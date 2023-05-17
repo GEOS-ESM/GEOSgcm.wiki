@@ -96,7 +96,8 @@ then
    module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
    module load GEOSenv
 
-   ...
+   # Add any other things you want with interactive shells here
+
 fi
 ```
 
@@ -119,7 +120,8 @@ then
    module use -a /nobackup/gmao_SIteam/modulefiles
    module load GEOSenv
 
-   ...
+   # Add any other things you want with interactive shells here
+
 fi
 ```
 
@@ -141,7 +143,8 @@ if ($?prompt) then
    module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
    module load GEOSenv
 
-   ...
+   # Add any other things you want with interactive shells here
+
 endif
 ```
 
@@ -164,7 +167,8 @@ if ($?prompt) then
    module use -a /nobackup/gmao_SIteam/modulefiles
    module load GEOSenv
 
-   ...
+   # Add any other things you want with interactive shells here
+
 endif
 ```
 
