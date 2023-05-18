@@ -285,47 +285,22 @@ use the SSH URL through.
 
 ##### Permission denied (publickey)...but it was working before (NAS)
 
-Issues have been seen when using SSH access to GitHub with the update at NAS to TOSS4. There are two possible solutions for this. One *replaces* your SSH key and the other adds a new key and uses it. The former is probably the easiest method, but if you have concerns that that RSA key might be used elsewhere, adding a new key might be safer.
-
-<details>
-
-<summary>Replacing SSH Key</summary>
-
-This section assumes that you are using an RSA key to interact with GitHub from NAS. The steps are as follows (assuming the key used on GitHub is `id_rsa.pub`):
-
-1. Go to the [GitHub SSH Keys page](https://github.com/settings/keys) and remove the NAS RSA key.
-2. At NAS, replace the old RSA key (below we remove the old key, but if you want you can rename it):
+Issues have been seen when using SSH access to GitHub with the update at NAS to TOSS4. The recommended solution from NAS is to first run:
 ```
-cd $HOME/.ssh
-rm id_rsa.pub id_rsa
-ssh-keygen -t rsa -b 4096
+ssh-add -l
 ```
-3. Upload the new `id_rsa.pub` to GitHub
-
-</details>
-
-<details>
-
-<summary>Create and Use New RSA Key</summary>
-
-In this method, we will make a new RSA key and use that
-
-1. Create a new RSA key
+If this returns an error, please run:
 ```
-cd $HOME/.ssh
-ssh-keygen -t rsa -b 4096 -f id_rsa_new
+eval `ssh-agent -s`
 ```
-2. Upload this new RSA key to GitHub
-3. Edit `.ssh/config` to tell GitHub to use the new key. For this, create or add to a section in `.ssh/config` like:
-```
-Host github.com
-   ForwardX11 no
-   IdentityFile ~/.ssh/id_rsa_toss4
-   IdentitiesOnly yes
-```
-This is necessary because, by default, SSH [will *always* offer `id_rsa` first](https://stackoverflow.com/a/11251797) if it exists and if that key is still at GitHub, the bad behavior will persist.
+This should return a process ID (PID)
 
-</details>
+Then in either case, run this:
+```
+ssh-add
+```
+
+which should fix the issue.
 
 #### HTTPS
 
