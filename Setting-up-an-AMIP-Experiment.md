@@ -41,21 +41,24 @@ Enter the Atmospheric Horizontal Resolution code:
 --------------------------------------
             Cubed-Sphere
 --------------------------------------
-   c12  --  8   deg
-   c24  --  4   deg
-   c48  --  2   deg
-   c90  --  1   deg
-   c180 -- 1/2  deg (56-km)
-   c360 -- 1/4  deg (28-km)
-   c720 -- 1/8  deg (14-km)
-   c1440 - 1/16 deg ( 7-km)
-             DYAMOND Grids
-   c768 -- 1/8  deg (12-km)
-   c1536 - 1/16 deg ( 6-km)
-   c3072 - 1/32 deg ( 3-km)
-
+   c12  -- 8    deg (750.0    km)
+   c24  -- 4    deg (375.0    km)
+   c48  -- 2    deg (187.5    km)
+   c90  -- 1    deg (100.0    km)
+   c180 -- 1/2  deg ( 50.0    km)
+   c360 -- 1/4  deg ( 25.0    km)
+   c720 -- 1/8  deg ( 12.5    km)
+   c1440 - 1/16 deg (  6.25   km)
+   c2880 - 1/32 deg (  3.125  km)
+   c5760 - 1/64 deg (  1.5625 km)
+            CONUS Stretched Grids
+   c270 --  16.0 -100 km)
+   c540 --   8.0 - 50 km)
+   c1080 -   4.0 - 25 km)
+   c1536 -   2.0 - 20 km)
+   c2160 -   2.0 - 12 km)
 ```
-If you are attempting to run the code for the first, we recommend that you enter `c48`.
+If you are attempting to run the code for the first time, we recommend that you enter `c48`.
 
 
 Next it will ask you about the vertical resolution:
@@ -66,17 +69,21 @@ As you can see, this question has a default of `72`, which is the vertical resol
 though support exists for `91`, `137`, and `181` levels. 
 It is important to note that emissions or other boundary conditions might need to be made to fully support other vertical resolutions.
 
+Here, choose the default of 72.
+
 ### 4 Moist Microphysics
 
 Provide the moist microphysics you wish to run:
 ```
-Enter Choice for Atmospheric Model Microphysics: (Default: 1MOM)
-   1MOM  --  3-phase 1-moment Bacmeister et al
-   GFDL  --  6-phase 1-moment Geophysical Fluid Dynamics Laboratory
-   MG1   --  3-phase 2-moment Morrison & Gettleman
+Enter Choice for Atmospheric Model Microphysics: (Default: BACM_1M)
+   BACM_1M  --  3-phase 1-moment Bacmeister et al
+   GFDL_1M  --  6-phase 1-moment Geophysical Fluid Dynamics Laboratory
+   MGB2_2M  --  5 or 6-phase 2-moment Morrison & Gettleman
 ```
+Again, choose the default of `BACM_1M`.
 
 ### 5 Hydrostatic Atmospheric Dynamics
+
 Next, it will ask if you want to use hydrostatic atmospheric dynamics:
 ```
 Use Hydrostatic Atmosphere? (Default: TRUE)
@@ -89,6 +96,8 @@ The next question will involve the IOserver. This is a capability of GEOS (speci
 ```
 Do you wish to IOSERVER? (Default: NO or FALSE)
 ```
+
+As usual, accept the default.
 
 Next we will ask which processor type you wish to run on. This question is only valid at NCCS and NAS where we know the processors of the cluster, and the accepted answers will change depending on the center. If you plan to use a [NCCS platform](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover) you will see the options:
 
@@ -108,13 +117,15 @@ Do you wish to run the COUPLED Ocean/Sea-Ice Model? (Default: NO or FALSE)
 NO
 ```
 
-When you answer `NO`, it will then ask which ocean to run. The default is Reynolds (`o1`) for all resolutions, though at C90 and above, we recommend the Ostia (`o3`) or cubed-sphere (`CS`) oceans.
+For our case, reply `NO`. When you answer `NO`, it will then ask which ocean to run. The default is Reynolds (`o1`) for all resolutions, though at C90 and above, we recommend the Ostia (`o3`) or cubed-sphere (`CS`) oceans.
 ```
 Enter the Data_Ocean Horizontal Resolution code: o1 (1  -deg,  360x180  Reynolds) Default
                                                  o2 (1/4-deg, 1440x720  MERRA-2)
                                                  o3 (1/8-deg, 2880x1440 OSTIA)
                                                  CS (Cubed-Sphere OSTIA)
 ```
+
+For c48, choose the default of `o1`.
 
 ### 8 Selection of the Surface Models
 The next two questions involve the surface models being used. For most users, the defaults of `Icarus-NLv3` and `Catchment` are appropriate:
@@ -137,7 +148,19 @@ Enter the GOCART Emission Files to use: AMIP (Default) or OPS:
 AMIP
 ```
 
-### 10 Other Model Setups
+### 10 Heartbeat
+
+The next question asks about the model heartbeat to use:
+
+```
+Enter HEARTBEAT_DT to use
+   1. Hit ENTER to use the recommended default of 450
+   2. Type an integer (in seconds) to overide the default value
+```
+
+For now, just hit `ENTER` to select the default.
+
+### 11 Other Model Setups
 After this are some questions about various setups in the model. The default is often your best bet if you are not sure. First a question about the history template to use:
 
 ```
