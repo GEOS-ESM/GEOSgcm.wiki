@@ -31,7 +31,7 @@ The `umask 0022` is not strictly necessary, but it will make the various files r
 Copy the restart (initial condition) files and associated `cap_restart` into `EXPDIR`.  For the example from our [setting up page](Setting-up-an-AMIP-Experiment), we chose `c48`. You can get an arbitrary set of restarts by copying the contents of the directory: 
 
 ```
-/discover/nobackup/mathomp4/Restarts-J10/nc4/Reynolds/c48
+/discover/nobackup/mathomp4/Restarts-J10/nc4/Reynolds/c48-NLv3
 ```
 containing 2-degree cubed sphere restarts and their corresponding `cap_restart` which has:
 ```
