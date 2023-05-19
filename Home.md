@@ -293,7 +293,11 @@ If this returns an error, please run:
 ```
 eval `ssh-agent -s`
 ```
-This should return a process ID (PID)
+if you use bash or:
+```
+eval `ssh-agent -c`
+```
+if you use csh. This should return a process ID (PID)
 
 Then in either case, run this:
 ```
