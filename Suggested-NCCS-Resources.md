@@ -63,12 +63,11 @@ host discover discover?? discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov datapo
    ForwardX11Timeout   500h
    Protocol            2
    ServerAliveInterval 30
-   PKCS11Provider      /usr/lib/ssh-keychain.dylib
 ```
 
 This config is equivalent to the ["PIV SSH" style SSH access to NCCS discussed here](https://www.nccs.nasa.gov/nccs-users/instructional/logging-in/bastion-host). If all works, you should no longer need to go through `login.nccs.nasa.gov` but can do `ssh discover`
 
-_**NOTE**_: If you do not have a PIV card and only an RSA token, *REMOVE* the `PKCS11Provider` lines above as they are for PIV access.
+_**NOTE**_: If you do not have a PIV card and only an RSA token, *REMOVE* the `PKCS11Provider` line above as they are for PIV access.
 
 ## 3 Initial Steps on `discover`
 
