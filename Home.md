@@ -2,16 +2,16 @@
 
 ---
 
-This document provides an overview of GEOS GCM by describing a basic structure of the code, presentaing the supported computing environments where it is used, and how to obtain, compile and run it.
+This document provides an overview of GEOS GCM by describing a basic structure of the code, presenting the supported computing environments where it is used, and how to obtain, compile and run it.
 
 
-This page will point users of the GEOS GCM to documentation designed to help users of the GEOS GCM.
+This page will point users to documentation designed to help them use the GEOS GCM.
 
 ## 1 Generic Information
 
 ### 1.1 Structure of GEOS
 
-The GEOS GCM is made of up of variety of gridded components linked together by an infrastructure layer called MAPL based on ESMF. The model is  based on a "fixture" which is a base repository which contains the necessary CMake and control files to build the model.
+The GEOS GCM is made of up of variety of gridded components linked together by an infrastructure layer called MAPL based on ESMF. The model is charcaterized by a "fixture" which is a base repository containing the necessary CMake and control files to build the model.
 
 ### 1.2 `mepo`
 
@@ -26,7 +26,9 @@ To learn more about `mepo`, consult the following links:
 
 ### 1.3 Fixtures
 
-A "fixture" is what we call the "base" of the GEOS GCM. This repository, GEOSgcm, is the "fixture" for the GEOS GCM. If you clone it with git, you'll see that is it very light and there is no real source code. Instead, it is mainly just CMake code as well as an important file: [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml). This YAML file is what controls how our model is laid out and what it consists of.
+A "fixture" is what we call the "base" repository of the GEOS GCM (GEOSgcm).  
+If you clone it with git, you'll see that is it very light and there is no real source code. 
+Instead, it is mainly just CMake code as well as an important file: [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml). This YAML file is what controls how our model is laid out and what it consists of.
 
 ### 1.4 Components
 
@@ -37,7 +39,7 @@ The main components of GEOS are other repositories in the GEOS-ESM GitHub organi
 * [GEOS_RadiationGridComp](https://github.com/GEOS-ESM/GEOS_RadiationGridComp/)
 * ...
 
-This components are laid out in the source tree by the [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml) file in the main fixture. In this file you'll see entries like:
+These components are laid out in the source tree by the [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml) file in the main fixture. In this file you'll see entries like:
 
 ```yaml
 GEOSgcm_GridComp:
@@ -54,20 +56,20 @@ FVdycoreCubed_GridComp:
   develop: develop
 ```
 
-This file tells mepo to clone version `v1.17.3` (`tag`) of GEOSgcm_GridComp from the `../GEOSgcm_GridComp.git` repository (`remote`, where `../` means its URL is relative to the fixtures) and put it on disk at `./src/Components/@GEOSgcm_GridComp` (`local`). For more information about mepo, see the above links or contact the GMAO SI Team.
+This file tells `mepo` to clone version `v1.17.3` (`tag`) of GEOSgcm_GridComp from the `../GEOSgcm_GridComp.git` repository (`remote`, where `../` means its URL is relative to the fixtures) and put it on disk at `./src/Components/@GEOSgcm_GridComp` (`local`). For more information about mepo, see the above links or contact the GMAO SI Team.
 
 ## 2 Computing Centers
 
 Most users of GEOS will build and run GEOS on NASA Supercomputing resources. This is mainly due to both the availability of the [libraries](https://github.com/GEOS-ESM/ESMA-Baselibs) needed to build and run GEOS as well as the boundary conditions, emissions, etc. needed to run the model.
 
-In general, GEOS is supported at the [NASA Center for Climate Simulation (NCCS)](https://www.nccs.nasa.gov/) and the [ NASA Advanced Supercomputing (NAS)](https://www.nas.nasa.gov/hecc/). These following links contain pages at the two centers' documentation about using the systems:
+In general, GEOS is supported at the [NASA Center for Climate Simulation (NCCS)](https://www.nccs.nasa.gov/) and the [ NASA Advanced Supercomputing (NAS)](https://www.nas.nasa.gov/hecc/). The following links contain documentation on how to use the resources at the two centers:
 
 * [Suggested NCCS Resources](Suggested-NCCS-Resources)
 * [Suggested NAS Resources](Suggested-NAS-Resources)
 
 ### Containerized GEOS
 
-GEOS does currently build Docker containers with each release, but this is still slightly unsupported and is more in a testing/experimental page. If you need information about this, please contact the SI Team. 
+GEOS does currently build Docker containers with each release, but this is still slightly unsupported and is more in a testing/experimental mode. If you need information about this, please contact the GMAO SI Team. 
 
 ## 3 Working with the GEOS GCM
 
@@ -394,28 +396,28 @@ parallel_build.csh -develop -debug -cas -- -DSTRATCHEM_REDUCED_MECHANISM=ON -DUS
 
 As noted above all the "regular" `parallel_build.csh` options must be listed before the `--` flag.
 
-#### 3.3.2 Multiple Steps for Building the Model
+#### 3.3.2 Manual Build - Multiple Steps for Building the Model
 
-The steps detailed below are essentially those that `parallel_build.csh` performs for you. Either method should yield identical builds.
+The steps detailed below are essentially those that `parallel_build.csh` performs for you. Either method should yield identical executable.
 
 ##### Mepo
 
-The GEOS GCM is comprised of a set of sub-repositories. These are
-managed by a tool called [mepo](https://github.com/GEOS-ESM/mepo). To
-clone all the sub-repos, you can run `mepo clone` inside the fixture:
+The GEOS GCM is comprised of a set of sub-repositories. 
+These are managed by a tool called [mepo](https://github.com/GEOS-ESM/mepo). 
+To clone all the sub-repos, you can run `mepo clone` inside the fixture:
 
 ```
 cd GEOSgcm
 mepo clone
 ```
 
-This command initializes the multi-repository and clones and assembles all the sub-repositories according to
+This command initializes the multi-repository and clones, and assembles all the sub-repositories according to
 `components.yaml`
 
 ##### Checking out develop branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util
 
-To get development branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util (a la
-the `-develop` flag for `parallel_build.csh`, one needs to run the
+To get development branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util 
+(a la the `-develop` flag for `parallel_build.csh`, one needs to run the
 equivalent `mepo` command. As mepo itself knows (via `components.yaml`) what the development branch of each
 subrepository is, the equivalent of `-develop` for `mepo` is to
 checkout the development branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util:
@@ -449,7 +451,7 @@ CMake generates the Makefiles needed to build the model.
 cd build
 cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install
 ```
-This will install to a directory parallel to your `build` directory. If you prefer to install elsewhere change the path in:
+This will install to the directory `install/` () that is parallel to your `build/` directory. If you prefer to install elsewhere change the path in:
 ```
 -DCMAKE_INSTALL_PREFIX=<path>
 ```
