@@ -3,7 +3,7 @@ The NASA Center for Climate Simulation (NCCS) has a computing infrastructure tha
 
 ## 1 General Overview of `discover`
 
-A description of `discover is available at:
+A description of `discover` is available at:
 
   [Using Discover](https://www.nccs.nasa.gov/nccs-users/instructional/using-discover)
 
