@@ -1,5 +1,5 @@
 
-The NASA Center for Climate Simulation (NCCS) has a computing infrastructure that allow users to run applications (using multiple cores and GPUs), perform visualization and store data. The main NCCS platform that new GMAO staff needs to be familair with is [`discover`](https://www.nccs.nasa.gov/systems/discover). We briefly describe in this document how to access `discover`, the initial setup procedures, and how use the system to complile and run your application.
+The NASA Center for Climate Simulation (NCCS) has a computing infrastructure that allow users to run applications (using multiple cores and GPUs), perform visualization and store data. The main NCCS platform that new GMAO staff needs to be familiar with is [`discover`](https://www.nccs.nasa.gov/systems/discover). We briefly describe in this document how to access `discover`, the initial setup procedures, and how use the system to complile and run your application.
 
 ## 1 General Overview of `discover`
 
