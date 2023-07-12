@@ -92,7 +92,7 @@ In `CAP.rc` you'll see many configuration settings, but only these are usually e
 END_DATE:     29990302 210000
 JOB_SGMT:     00000015 000000
 NUM_SGMT:     20
-HEARTBEAT_DT:       900
+HEARTBEAT_DT:       450
 ```
 
 These four fields are in general:
