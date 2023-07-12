@@ -106,6 +106,16 @@ Without changes, `gcm_run.j` will run `NUM_SGMT` of segments of `JOB_SGMT` lengt
 
 So, if you'd instead like to run for just one day, you can set `NUM_SGMT: 1`, `JOB_SGMT: 00000001 000000` and `END_DATE` to the end date.
 
+NOTE: `HEARTBEAT_DT` is usually set by `gcm_setup` in the [HEARTBEAT question](https://github.com/GEOS-ESM/GEOSgcm/wiki/Setting-up-an-AMIP-Experiment#10-heartbeat). If you want to change the HEARTBEAT here, you will also probably need to change DTs in `AGCM.rc` a la:
+
+```
+CHEMISTRY_DT: 450
+GOCART_DT: 450
+HEMCO_DT: 450
+GF_DT: 450
+UW_DT: 450
+```
+
 ### BEG_DATE
 
 In `CAP.rc` you'll also see `BEG_DATE`. Do not touch this. GEOSgcm is fine with not having an "exact" beginning date of a run. Your `cap_restart` is what *really* tells the model when your restarts are good for and when to start.
