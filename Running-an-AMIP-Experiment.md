@@ -229,8 +229,6 @@ defined in `CAP.rc` as described above.
 10. Copy final restarts and `cap_restart` back to main experiment directory
 11. Resubmit the script to run the next batch of `NUM_SGMT` segments until `END_DATE` is reached
 
-#### Flowchart of the run script
-
 ```mermaid
 flowchart TD
 
@@ -249,12 +247,22 @@ P -- Yes -->Q[Copy final restarts and cap_restart back to main experiment direct
 Q-->R{END_DATE reached?}
 R -- No -->A
 R -- Yes -->T(Exit)
-
 ```
+
+### Postprocessing
+
+The postprocessing step above is handled by [`gcmpost.script`](https://github.com/GEOS-ESM/GEOS_Util/blob/main/post/gcmpost.script) and has a few
+stages:
+
+1. Parses files within the ../holding/$stream directories to the appropriate YYYYMM
+2. Performs monthly means if the YYYYMM directories are complete (i.e., contains all required files)
+3. Spawns archive job if monthly means are successful.
+4. Spawns plot job if desired seasons are complete (by default JJA and DJF,
+   controlled by `plot.rc`)
 
 ### Exiting script before postprocessing
 
-Above we said you might want to run for a single day for testing. One other edit that can be useful is in `gcm_run.j`. In that script you'll see:
+Above we said you might want to run for a limited time (say one `JOB_SGMT`) for testing. One other edit that can be useful is in `gcm_run.j`. In that script you'll see:
 
 ```
   $RUN_CMD $TOTAL_PES $GEOSEXE $IOSERVER_OPTIONS $IOSERVER_EXTRA --logging_config 'logging.yaml'
