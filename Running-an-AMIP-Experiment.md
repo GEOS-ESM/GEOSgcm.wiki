@@ -232,17 +232,18 @@ defined in `CAP.rc` as described above.
 ```mermaid
 flowchart TD
 
-subgraph "Setup"
-    A[Set up environment variables]
-    B[Create experiment subdirectories]
-    C[Set various experiment run variables]
-    D[Create scratch directory and copy RC files]
-    E[Create History collection directories]
-    F[Link Boundary Conditions into scratch]
-    G[Process restarts]
+subgraph Setup
+    direction TB
+    A[Set up environment variables]-->B[Create experiment subdirectories]
+    B[Create experiment subdirectories]-->C[Set various experiment run variables]
+    C[Set various experiment run variables]-->D[Create scratch directory and copy RC files]
+    D[Create scratch directory and copy RC files]-->E[Create History collection directories]
+    E[Create History collection directories]-->F[Link Boundary Conditions into scratch]
+    F[Link Boundary Conditions into scratch]-->G[Process restarts]
 end
 
-subgraph "Run Model"
+subgraph Runmodel
+    direction TB
     H[Run model for JOB_SGMT length]
     I[Copy resulting checkpoints to restarts]
     J[Rename resulting checkpoints to _rst]
@@ -251,10 +252,7 @@ subgraph "Run Model"
     M[Submit post-processing job]
 end
 
-subgraph "Loop"
-    N[Repeat steps H-M until NUM_SGMT is reached]
-end
-
+Setup-->Runmodel
 
 ```
 
