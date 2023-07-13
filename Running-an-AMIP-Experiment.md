@@ -249,6 +249,9 @@ subgraph Runmodel
     J[Rename resulting checkpoints to _rst]-->K[Copy new restarts to main experiment directory]
     K[Copy new restarts to main experiment directory]-->L[Update cap_restart with new start date]
     L[Update cap_restart with new start date]-->M[Submit post-processing job]
+    M[Submit post-processing job]-->N{Have we reached NUM_SGMT?}
+    N{Have we reached NUM_SGMT?}-- Yes -->O[Resubmit script to run next batch of NUM_SGMT]
+    N{Have we reached NUM_SGMT?}-- No -->H[Run model for JOB_SGMT length]
 end
 
 Setup-->Runmodel
