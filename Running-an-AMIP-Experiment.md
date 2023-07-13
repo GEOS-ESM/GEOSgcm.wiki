@@ -115,6 +115,7 @@ HEMCO_DT: 450
 GF_DT: 450
 UW_DT: 450
 ```
+as these times must be *at least* as long as `HEARTBEAT_DT`. They can in some cases be longer, but not shorter.
 
 ### BEG_DATE
 
