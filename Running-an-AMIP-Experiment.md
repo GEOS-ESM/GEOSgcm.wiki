@@ -210,13 +210,14 @@ the general flow of the `gcm_run.j` script. When you run `sbatch gcm_run.j`,
 these are the steps that will happen. Below you will see reference to variables
 defined in `CAP.rc` as described above.
 
-1. Set up various environment variables
-2. Create experiment subdirectories
-3. Set various experiment run variables used by the script
-4. Create scratch directory and copy RC files from the `RC/` directory in the experiment
-5. Create History collection directories
-6. Link Boundary Conditions into `scratch/`
-7. Process restarts (mainly filling variable so the script can track them)
+1. Preliminary Setup
+   1. Set up various environment variables
+   2. Create experiment subdirectories
+   3. Set various experiment run variables used by the script
+   4. Create scratch directory and copy RC files from the `RC/` directory in the experiment
+   5. Create History collection directories
+   6. Link Boundary Conditions into `scratch/`
+   7. Process restarts (mainly filling variable so the script can track them)
 8. Perform multiple iterations of the model
    1. Set various time variables for this iteration
    2. Run the model for `JOB_SGMT` length
