@@ -125,7 +125,7 @@ not having an "exact" beginning date of a run. Your `cap_restart` is what
 
 ## gcm_run.j
 
-The main script you will submit to run an experiment is `gcm_run.j`. This script
+The main script you will [submit](https://github.com/GEOS-ESM/GEOSgcm/wiki/Running-an-AMIP-Experiment) to run an experiment is `gcm_run.j`. This script
 is a template that is filled in by `gcm_setup` with the appropriate values for
 your experiment.  You should not need to edit this script, but you may want to
 look at it to see what it does.  The script is divided into sections, each of
