@@ -244,12 +244,11 @@ end
 
 subgraph Runmodel
     direction TB
-    H[Run model for JOB_SGMT length]
-    I[Copy resulting checkpoints to restarts]
-    J[Rename resulting checkpoints to _rst]
-    K[Copy new restarts to main experiment directory]
-    L[Update cap_restart with new start date]
-    M[Submit post-processing job]
+    H[Run model for JOB_SGMT length]-->I[Copy resulting checkpoints to restarts]
+    I[Copy resulting checkpoints to restarts]-->J[Rename resulting checkpoints to _rst]
+    J[Rename resulting checkpoints to _rst]-->K[Copy new restarts to main experiment directory]
+    K[Copy new restarts to main experiment directory]-->L[Update cap_restart with new start date]
+    L[Update cap_restart with new start date]-->M[Submit post-processing job]
 end
 
 Setup-->Runmodel
