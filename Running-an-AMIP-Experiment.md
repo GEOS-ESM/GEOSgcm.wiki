@@ -217,15 +217,17 @@ defined in `CAP.rc` as described above.
 6. Link Boundary Conditions into `scratch/`
 7. Process restarts (mainly filling variable so the script can track them)
 8. Perform multiple iterations of the model
-   1. Run the model for `JOB_SGMT` length
-   2. Copy resulting checkpoints to the `restarts/` directory and tar up
-   3. Rename the resulting `_checkpoint` files to `_rst`
-   4. Copy the new restarts to the main experiment directory
-   5. Update `cap_restart` with the new start date of these restarts
-   6. Submit post-processing job
-   7. Return to step 8.i and run the model
+   1. Set various time variables for this iteration
+   2. Run the model for `JOB_SGMT` length
+   3. Copy resulting checkpoints to the `restarts/` directory and tar up
+   4. Rename the resulting `_checkpoint` files to `_rst`
+   5. Copy HISTORY output to `holding` directories
+   6. Update `cap_restart` with the new start date of these restarts
+   7. Run post-processing
+   8. Update iteration counter
 9. Repeat Step 8 until `NUM_SGMT` is reached
-10. Resubmit the script to run the next batch of `NUM_SGMT` segments until `END_DATE` is reached
+10. Copy final restarts and `cap_restart` back to main experiment directory
+11. Resubmit the script to run the next batch of `NUM_SGMT` segments until `END_DATE` is reached
 
 #### Flowchart of the run script
 
@@ -242,20 +244,27 @@ subgraph Setup
     F[Link Boundary Conditions into scratch]-->G[Process restarts]
 end
 
-subgraph Runmodel
+subgraph Modelloop
     direction TB
-    H[Run model for JOB_SGMT length]-->I[Copy resulting checkpoints to restarts]
-    I[Copy resulting checkpoints to restarts]-->J[Rename resulting checkpoints to _rst]
-    J[Rename resulting checkpoints to _rst]-->K[Copy new restarts to main experiment directory]
-    K[Copy new restarts to main experiment directory]-->L[Update cap_restart with new start date]
-    L[Update cap_restart with new start date]-->M[Submit post-processing job]
-    M[Submit post-processing job]-->N{Have we reached NUM_SGMT?}
-    N{Have we reached NUM_SGMT?}-- Yes -->O[Resubmit script to run next batch of NUM_SGMT]
-    N{Have we reached NUM_SGMT?}-- No -->H[Run model for JOB_SGMT length]
+    H[Set various time variables for this iteration]-->I[Run the model for JOB_SGMT length]
+    I[Run the model for JOB_SGMT length]-->J[Copy resulting checkpoints to restarts directory and tar up]
+    J[Copy resulting checkpoints to restarts directory and tar up]-->K[Rename the resulting _checkpoint files to _rst]
+    K[Rename the resulting _checkpoint files to _rst]-->L[Copy HISTORY output to holding directories]
+    L[Copy HISTORY output to holding directories]-->M[Update cap_restart with the new start date of these restarts]
+    M[Update cap_restart with the new start date of these restarts]-->N[Run post-processing]
+    N[Run post-processing]-->O[Update iteration counter]
+    O[Update iteration counter]-->P{NUM_SGMT reached?}
+    P{NUM_SGMT reached?}-- No -->H
 end
 
-Setup-->Runmodel
+subgraph Finalize
+    direction TB
+    P{NUM_SGMT reached?}-- Yes -->Q[Copy final restarts and cap_restart back to main experiment directory]
+    Q[Copy final restarts and cap_restart back to main experiment directory]-->R{END_DATE reached?}
+    R{END_DATE reached?}-- No -->Setup
+end
 
+Setup-->Modelloop
 ```
 
 ### Exiting script before postprocessing
