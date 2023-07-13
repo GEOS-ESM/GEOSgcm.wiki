@@ -84,9 +84,9 @@ yyyymmdd hhmmss
 ```
 which should be set to the date of your restarts.
 
-## Edit CAP.rc
+## CAP.rc
 
-In `CAP.rc` you'll see many configuration settings, but only these are usually edited (here is an example)
+In `CAP.rc` you'll see many configuration settings, but only these are usually edited (here is an example):
 
 ```
 END_DATE:     29990302 210000
@@ -118,7 +118,145 @@ UW_DT: 450
 
 ### BEG_DATE
 
-In `CAP.rc` you'll also see `BEG_DATE`. Do not touch this. GEOSgcm is fine with not having an "exact" beginning date of a run. Your `cap_restart` is what *really* tells the model when your restarts are good for and when to start.
+In `CAP.rc` you'll also see `BEG_DATE`. Do not touch this. GEOSgcm is fine with
+not having an "exact" beginning date of a run. Your `cap_restart` is what
+*really* tells the model when your restarts are good for and when to start.
+
+## gcm_run.j
+
+The main script you will submit to run an experiment is `gcm_run.j`. This script
+is a template that is filled in by `gcm_setup` with the appropriate values for
+your experiment.  You should not need to edit this script, but you may want to
+look at it to see what it does.  The script is divided into sections, each of
+which is described below. NOTE: Your script might not exactly match this one in
+any code blocks presented here.
+
+### Batch Scheduler Directives
+
+The first section of the script contains the batch scheduler directives.  These
+are either SLURM at NCCS or PBS at NAS.  For this example, we'll focus on NCCS
+and SLURM.
+
+```csh
+#######################################################################
+#                     Batch Parameters for Run Job
+#######################################################################
+
+#SBATCH --time=12:00:00
+#SBATCH --nodes=3 --ntasks-per-node=45
+#SBATCH --job-name=test-c48_RUN
+#SBATCH --constraint=cas
+#SBATCH --account=s1873
+#@BATCH_NAME -o gcm_run.o@RSTDATE
+```
+
+#### Walltime
+
+The first line, `#SBATCH --time=12:00:00`, is the wallclock time requested for
+the job.  This is the maximum amount of time the job will be allowed to run.
+Note that the 12-hour run time is a *maximum*; the job will stop when it reaches
+the end of running `NUM_SGMT` segments of `JOB_SGMT` length.  This is often
+*more* than is needed, so it's best to do some test runs and lower this as this
+will allow the scheduler to find nodes for you more quickly.
+
+#### Nodes and Constraints
+
+The second line, `#SBATCH --nodes=3 --ntasks-per-node=45`, specifies the number
+of nodes (3) and tasks per node (45) you would like. In this case, we chose Cascade Lake
+as our node type with `#SBATCH --constraint=cas`. 
+
+In total you need to make sure that number of nodes multiplied by the number of
+tasks per node is greater than or equal to the number of cores you need. For
+that, look at `AGCM.rc` and the `NX` and `NY` fields. For example, if you have:
+```
+NX: 4
+NY: 24
+```
+then the total number of cores you need is `4*24 = 96`. So, you need to make
+sure that you request enough resources to cover this. Here we are asking for 3
+nodes with 45 tasks per node, which is 135 tasks total. 135 is greater than 96,
+so we are good.
+
+NOTE: In some higher resolution, we use what is called an IOserver to handle IO
+for the model. This is a separate process that runs on a separate node or nodes.
+So, in this case we will ask for *more* nodes compare to just what the model
+itself needs. You'll see this number in the `AGCM.rc` in the `IOSERVER_NODES`
+field. If you aren't sure what to do, the recommendation is to make a *new*
+experiment with `gcm_setup` and ask it to enable the IOserver. It will then
+calculate the number of nodes needed for you.
+
+#### Job Name
+
+The next line, `#SBATCH --job-name=test-c48_RUN`, is the name of the job.  This
+what you see when running `squeue -u $USER`.
+
+#### Account
+
+The next line, `#SBATCH --account=s1873`, is the account to charge the job to.
+This is filled by `gcm_setup` with the account you specified when you ran it.
+
+#### Odd Output Line
+
+The last line in this section, `#@BATCH_NAME -o gcm_run.o@RSTDATE`, is used when
+running EMIPs which is outside the scope of this document. You can safely ignore
+it.
+
+### The flow of the gcm_run.j script
+
+Beyond the SLURM area of the script, the rest of the script is divided into
+sections a user rarely will need to edit. So what we will do here is describe
+the general flow of the `gcm_run.j` script. When you run `sbatch gcm_run.j`,
+these are the steps that will happen. Below you will see reference to variables
+defined in `CAP.rc` as described above.
+
+1. Set up various environment variables
+2. Create experiment subdirectories
+3. Set various experiment run variables used by the script
+4. Create scratch directory and copy RC files from the `RC/` directory in the experiment
+5. Create History collection directories
+6. Link Boundary Conditions into `scratch/`
+7. Process restarts (mainly filling variable so the script can track them)
+8. Perform multiple iterations of the model
+   1. Run the model for `JOB_SGMT` length
+   2. Copy resulting checkpoints to the `restarts/` directory and tar up
+   3. Rename the resulting `_checkpoint` files to `_rst`
+   4. Copy the new restarts to the main experiment directory
+   5. Update `cap_restart` with the new start date of these restarts
+   6. Submit post-processing job
+   7. Return to step 8.i and run the model
+9. Repeat Step 8 until `NUM_SGMT` is reached
+10. Resubmit the script to run the next batch of `NUM_SGMT` segments until `END_DATE` is reached
+
+#### Flowchart of the run script
+
+```mermaid
+flowchart TD
+
+subgraph "Setup"
+    A[Set up environment variables]
+    B[Create experiment subdirectories]
+    C[Set various experiment run variables]
+    D[Create scratch directory and copy RC files]
+    E[Create History collection directories]
+    F[Link Boundary Conditions into scratch]
+    G[Process restarts]
+end
+
+subgraph "Run Model"
+    H[Run model for JOB_SGMT length]
+    I[Copy resulting checkpoints to restarts]
+    J[Rename resulting checkpoints to _rst]
+    K[Copy new restarts to main experiment directory]
+    L[Update cap_restart with new start date]
+    M[Submit post-processing job]
+end
+
+subgraph "Loop"
+    N[Repeat steps H-M until NUM_SGMT is reached]
+end
+
+
+```
 
 ### Exiting script before postprocessing
 
