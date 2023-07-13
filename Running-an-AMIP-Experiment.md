@@ -234,37 +234,22 @@ defined in `CAP.rc` as described above.
 ```mermaid
 flowchart TD
 
-subgraph Setup
-    direction TB
-    A[Set up environment variables]-->B[Create experiment subdirectories]
-    B[Create experiment subdirectories]-->C[Set various experiment run variables]
-    C[Set various experiment run variables]-->D[Create scratch directory and copy RC files]
-    D[Create scratch directory and copy RC files]-->E[Create History collection directories]
-    E[Create History collection directories]-->F[Link Boundary Conditions into scratch]
-    F[Link Boundary Conditions into scratch]-->G[Process restarts]
-end
+A(Submit gcm_run.j)-->B[Preliminary Setup]
+B-->I[Run the model for JOB_SGMT length]
+I-->J[Copy resulting checkpoints to restarts directory and tar up]
+J-->K[Rename the resulting _checkpoint files to _rst]
+K-->L[Copy HISTORY output to holding directories]
+L-->M[Update cap_restart with the new start date of these restarts]
+M-->N[Run post-processing]
+N-->O[Update iteration counter]
+O-->P{NUM_SGMT reached?}
+P -- No -->I
 
-subgraph Modelloop
-    direction TB
-    H[Set various time variables for this iteration]-->I[Run the model for JOB_SGMT length]
-    I[Run the model for JOB_SGMT length]-->J[Copy resulting checkpoints to restarts directory and tar up]
-    J[Copy resulting checkpoints to restarts directory and tar up]-->K[Rename the resulting _checkpoint files to _rst]
-    K[Rename the resulting _checkpoint files to _rst]-->L[Copy HISTORY output to holding directories]
-    L[Copy HISTORY output to holding directories]-->M[Update cap_restart with the new start date of these restarts]
-    M[Update cap_restart with the new start date of these restarts]-->N[Run post-processing]
-    N[Run post-processing]-->O[Update iteration counter]
-    O[Update iteration counter]-->P{NUM_SGMT reached?}
-    P{NUM_SGMT reached?}-- No -->H
-end
+P -- Yes -->Q[Copy final restarts and cap_restart back to main experiment directory]
+Q-->R{END_DATE reached?}
+R -- No -->A
+R -- Yes -->T(Exit)
 
-subgraph Finalize
-    direction TB
-    P{NUM_SGMT reached?}-- Yes -->Q[Copy final restarts and cap_restart back to main experiment directory]
-    Q[Copy final restarts and cap_restart back to main experiment directory]-->R{END_DATE reached?}
-    R{END_DATE reached?}-- No -->Setup
-end
-
-Setup-->Modelloop
 ```
 
 ### Exiting script before postprocessing
