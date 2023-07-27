@@ -1,4 +1,4 @@
-# 1 Rational:
+# 1 Rationale:
 The GEOSgcm and GEOSadas source codes have very deep source trees with long names making directory navigation a pain. In addition, once you have more than one clone of the model, managing the multiple source codes becomes a challenge. In order to facilitate nagigating from one code version to another, we have developed some scripts to assist. 
 
 # 2 Overview
@@ -20,8 +20,8 @@ Make sure `fd` is available in your path.
 Copy the following 2 files to your own `bin/` and home directory:
 
 ```
-/home/bmauer/bin/geostagx
-/home/bmauer/g5env.fd
+cp /home/bmauer/bin/geostagx $HOME/bin
+cp /home/bmauer/g5env.fd $HOME
 ```
 
 Then define an alias in your `.tcshrc` and make sure `geostagx` is in your path.
@@ -32,9 +32,22 @@ alias your_alias_name 'geostagx \!* ; source ~/.geostag ; source ~/g5env.fd'
 
 ### For bash Users
 
+For bash users, copy the following two files into your `bin/` directory:
+
+```
+cp /gpfsm/dhome/mathomp4/SampleGeostag/g5env.sh $HOME
+cp /gpfsm/dhome/mathomp4/SampleGeostag/geostagx.sh $HOME/bin
+```
+
+Then define an alias in your `.bashrc`:
+
+```
+alias geostag='$HOME/bin/geostagx.sh ; source $HOME/.geostag.sh ; source $HOME/g5env.sh'
+```
+
 ## 4.2 Step 2
 
-**In the `geostagx` script you set the the location of your model clones by changing the variable `MODELDIR` in your copy of `geostagx`**. All model clones must be under this directory in distinct folders. In other words, from `$MODELDIR`, make a directory with a descriptive name then go in there and clone, so if you have 2 copies of the GCM and one ADAS clone it might look like this:
+**In the `geostagx` or `geostag.sh` script you set the the location of your model clones by changing the variable `MODELDIR` in your copy of `geostagx`**. All model clones must be under this directory in distinct folders. In other words, from `$MODELDIR`, make a directory with a descriptive name then go in there and clone, so if you have 2 copies of the GCM and one ADAS clone it might look like this:
 
 - `$MODELDIR/GCM1/GEOSgcm`
 - `$MODELDIR/GCM2/GEOSgcm`
