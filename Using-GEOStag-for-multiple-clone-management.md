@@ -8,7 +8,7 @@ The scripts described in this document address several issues. First select whic
 It is assumed that you have the utility `fd`. It can be found at:
 
 ```
-/discover/swdev/mathomp4/local-SLES11/bin/fd
+/discover/swdev/mathomp4/local-SLES12/bin/fd
 ```
 
 Make sure `fd` is available in your path.
