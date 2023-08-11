@@ -131,6 +131,30 @@ fi
 
 <details>
 
+<summary>Recommended .bashrc for GMAO Linux Desktops (Calculon, etc.)</summary>
+
+```bash
+umask 0022
+ulimit -s unlimited
+
+# Run things in this if-block only if we're in an interactive shell
+if [[ $- == *i* ]]
+then
+
+   # Only put module use or other module commands here
+
+   module use -a /ford1/share/gmao_SIteam/modulefiles
+   module load GEOSenv
+
+   # Add any other things you want with interactive shells here
+
+fi
+```
+
+</details>
+
+<details>
+
 <summary>Recommended .tcshrc for NCCS</summary>
 
 ```csh
@@ -176,6 +200,28 @@ endif
 
 </details>
 
+<details>
+
+<summary>Recommended .tcshrc for GMAO Linux Desktops (Calculon, etc.)</summary>
+
+```csh
+umask 0022
+limit stacksize unlimited
+
+# Run things in this if-block only if we are in an interactive shell
+if ($?prompt) then
+
+   # Only put module use or other module commands here
+
+   module use -a /ford1/share/gmao_SIteam/modulefiles
+   module load GEOSenv
+
+   # Add any other things you want with interactive shells here
+
+endif
+```
+
+</details>
 In the above codes, we run `umask 0022` and the `limit/ulimit` calls at all times and these are safe. The `umask 0022` tells the shell to make all files and directories default readable. The `limit/ulimit` calls set the stacksize to `unlimited` which is needed by GEOS.
 
 Finally, you'll see an if-block, this block is used for things you'd like in bash or tcsh, but that should *only* be done if in an interactive shell. You _**never**_ want to run any `module` commands in a non-interactive shell as it can have bad side-effects on scripts, other commands, etc. We've added some lines for loading our [SI Team maintained modulefiles](https://github.com/GEOS-ESM/GEOSgcm/wiki#313-load-build-modules-at-nasa-or-other-systems) and a [`GEOSenv` metamodule](https://github.com/GEOS-ESM/GEOSgcm/wiki#geosenv) in this block.
