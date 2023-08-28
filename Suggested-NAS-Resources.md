@@ -6,6 +6,61 @@ https://www.nas.nasa.gov/hecc/support/kb/new-user-orientation-161/
 
 https://www.nas.nasa.gov/hecc/support/kb/logging-in-91/
 
+### Shell configuration
+
+Users are recommended to configure their shell start up files as below.
+
+
+<details>
+
+<summary>Recommended .bashrc for NAS</summary>
+
+```bash
+umask 0022
+ulimit -s unlimited
+
+# Run things in this if-block only if we're in an interactive shell
+if [[ $- == *i* ]]
+then
+
+   # Only put module use or other module commands here
+
+   module use -a /nobackup/gmao_SIteam/modulefiles
+   module load GEOSenv
+
+   # Add any other things you want with interactive shells here
+
+fi
+```
+
+</details>
+
+
+<details>
+
+<summary>Recommended .tcshrc for NAS</summary>
+
+
+```csh
+umask 0022
+limit stacksize unlimited
+
+# Run things in this if-block only if we are in an interactive shell
+if ($?prompt) then
+
+   # Only put module use or other module commands here
+
+   module use -a /nobackup/gmao_SIteam/modulefiles
+   module load GEOSenv
+
+   # Add any other things you want with interactive shells here
+
+endif
+```
+
+</details>
+
+
 ## File Systems & Software 
 
 https://www.nas.nasa.gov/hecc/support/kb/filesystems-software-99/ 
