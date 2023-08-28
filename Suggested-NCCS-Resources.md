@@ -77,6 +77,60 @@ The webpage [Logging-In & Passwords](https://www.nccs.nasa.gov/nccs-users/instru
 When you are connected to `discover`, you may want to select your default Shell, `bash` being the default. 
 To   switch to a different default shell (`csh`, `tcsh`, `ksh`), contact `support at nccs dot nasa dot gov`.
 
+#### 3.1.1 Shell configuration
+
+Users are recommended to configure their shell start up files as below.
+
+<details>
+
+<summary>Recommended .bashrc for NCCS</summary>
+
+```bash
+umask 0022
+ulimit -s unlimited
+
+# Run things in this if-block only if we're in an interactive shell
+if [[ $- == *i* ]]
+then
+
+   # Only put module use or other module commands here
+
+   module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
+   module load GEOSenv
+
+   # Add any other things you want with interactive shells here
+
+fi
+```
+
+</details>
+
+
+<details>
+
+<summary>Recommended .tcshrc for NCCS</summary>
+
+```csh
+umask 0022
+limit stacksize unlimited
+
+# Run things in this if-block only if we are in an interactive shell
+if ($?prompt) then
+
+   # Only put module use or other module commands here
+
+   module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
+   module load GEOSenv
+
+   # Add any other things you want with interactive shells here
+
+endif
+```
+
+</details>
+
+
+
 ### 3.2  Passwordless SSH/SCP between NCCS Systems
 Users have the ability to `ssh` or `scp` within the NCCS systems without typing their NCCS passwords by setting up authorization keys. This step is required to run applications.
 
