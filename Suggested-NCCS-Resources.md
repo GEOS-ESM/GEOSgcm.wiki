@@ -153,7 +153,7 @@ cat id_rsa.pub >> authorized_keys
 Copy the contents of `id_rsa.pub` file from `discover` to `dirac`:
 
 ```
-ssh <USERNAME>@dirac.nccs.nasa.gov mkdir -p ~/.ssh && chmod 700 ~/.ssh
+ssh <USERNAME>@dirac.nccs.nasa.gov 'mkdir -p ~/.ssh && chmod 700 ~/.ssh'
 scp $HOME/.ssh/id_rsa.pub <USERNAME>@dirac.nccs.nasa.gov:~/.ssh/id_rsa.pub.discover
 ```
 
