@@ -150,6 +150,10 @@ Copy the file `id_rsa.pub` into `authorized_keys` in the same directory:
 cat id_rsa.pub >> authorized_keys
 ```
 
+#### Passwordless access to dirac (if you have dirac account)
+
+NOTE: This section is only needed if you have an account on dirac. If you do not, you can skip this
+
 Copy the contents of `id_rsa.pub` file from `discover` to `dirac`:
 
 ```
