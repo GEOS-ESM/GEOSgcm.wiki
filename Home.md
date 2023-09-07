@@ -304,7 +304,7 @@ Note that at the moment non-NASA contributors to GEOS should use forks to contri
 Before you use git to make changes to the model, you should make sure you have git itself set up to sign commits correctly. Please run:
 ```
 git config --global user.name "First Last"
-git config --global user.email "email@domain.com"
+git config --global user.email "email.address@nasa.gov"
 ```
 Note, the email address you set above should be an address your GitHub account knows. You can follow [this page](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/adding-an-email-address-to-your-github-account) to add emails to your GitHub account.
 
