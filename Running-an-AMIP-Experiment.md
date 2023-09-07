@@ -6,7 +6,6 @@ After you [setup an AMIP experiment](Setting-up-an-AMIP-Experiment), you will ha
 * `HISTORY.rc` -- resource file specifying the fields in the model that are output as data
 * `RC/` -- contains resource files for various components of the model
 * `archive/` -- contains job script for archiving output
-* `convert` -- contains job script that converts restarts (initial condition files) from older model versions
 * `forecasts/` -- contains scripts used for data assimilation mode
 * `fvcore_layout.rc` -- settings for dynamical core
 * `gcm_emip.setup` -- script to setup an EMIP experiment (do not run unless you know what you are doing!)
