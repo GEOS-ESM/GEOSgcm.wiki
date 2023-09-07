@@ -11,7 +11,7 @@ This page will point users to documentation designed to help them use the GEOS G
 
 ### 1.1 Structure of GEOS
 
-The GEOS GCM is made of up of variety of gridded components linked together by an infrastructure layer called MAPL based on ESMF. The model is charcaterized by a "fixture" which is a base repository containing the necessary CMake and control files to build the model.
+The GEOS GCM is made of up of variety of gridded components linked together by an infrastructure layer called MAPL based on ESMF. The model is characterized by a "fixture" which is a base repository containing the necessary CMake and control files to build the model.
 
 ### 1.2 `mepo`
 
