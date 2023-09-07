@@ -26,7 +26,8 @@ To learn more about `mepo`, consult the following links:
 
 ### 1.3 Fixtures
 
-A "fixture" is what we call the "base" repository of the GEOS GCM (GEOSgcm).  
+A "fixture" is what we call the "base" repository of the GEOS GCM (GEOSgcm).
+
 If you clone it with git, you'll see that is it very light and there is no real source code. 
 Instead, it is mainly just CMake code as well as an important file: [`components.yaml`](https://github.com/GEOS-ESM/GEOSgcm/blob/main/components.yaml). This YAML file is what controls how our model is laid out and what it consists of.
 
