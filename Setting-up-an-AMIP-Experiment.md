@@ -148,6 +148,10 @@ Enter the GOCART Emission Files to use: AMIP (Default) or OPS:
 AMIP
 ```
 
+#### AMIP Caveat
+
+Due to a lack of some data after Jun 2017, if you wish to run an experiment after that date, you should choose `OPS` above instead of `AMIP`. If you are using the sample restarts mentioned in [Running an AMIP Experiment](Running-an-AMIP-Experiment), those are for the year 2000 and so `AMIP` will work. 
+
 ### 10 Heartbeat
 
 The next question asks about the model heartbeat to use:
