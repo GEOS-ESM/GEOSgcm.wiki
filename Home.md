@@ -99,7 +99,7 @@ then
 
    # Only put module use or other module commands here
    # and in the correct OS version
-   if [[ "$OS_VERSION" == "15"]]
+   if [[ "$OS_VERSION" == "15" ]]
    then
       export LMOD_SYSTEM_NAME=SLES15
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
