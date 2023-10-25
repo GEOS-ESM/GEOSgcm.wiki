@@ -39,9 +39,9 @@ Land --> Route
 Land --> Vegdyn
 phys --> Turbulence
 ocean --> DataSea
-ocean --> MOM5
-ocean --> MOM6
-ocean --> MIT
+ocean --> MOM5[[MOM5]]
+ocean --> MOM6[[MOM6]]
+ocean --> MIT[[MIT]]
 ocean --> Obio
 ocean --> SeaIce
 SeaIce --> CICE4[[CICE4]]
