@@ -1,3 +1,9 @@
+Below is a structure diagram of GEOSgcm starting from the CAP. Any box with the double lines like:
+
+![Screenshot 2023-10-25 at 10 50 26 AM](https://github.com/GEOS-ESM/GEOSgcm/assets/2982494/3753d921-c530-49af-b2bd-a8a621660180)
+
+means you are in a new repository.
+
 ```mermaid
 flowchart LR
 
