@@ -16,6 +16,7 @@ ogcm --> ocean[[Ocean]]
 agcm --> phys[Physics]
 agcm --> sdyn[Superdyn]
 sdyn --> fv3[[FV3]]
+fv3 --> fvdycore[[fvdycore]]  
 sdyn --> DatmoDyn
 phys --> chem[[Chem]]
 chem --> GOCART[[GOCART]]
