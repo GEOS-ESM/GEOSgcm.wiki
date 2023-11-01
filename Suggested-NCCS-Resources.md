@@ -101,10 +101,14 @@ then
    if [[ "$OS_VERSION" == "15" ]]
    then
       export LMOD_SYSTEM_NAME=SLES15
+      module purge
+      module unuse -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
       module load GEOSenv
    else
       export LMOD_SYSTEM_NAME=SLES12
+      module purge
+      module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
       module load GEOSenv
    fi
@@ -135,13 +139,16 @@ if ($?prompt) then
    # and in the correct OS version
    if ($OS_VERSION == 15) then
       setenv LMOD_SYSTEM_NAME SLES15
+      module purge
+      module unuse -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
       module load GEOSenv
    else
       setenv LMOD_SYSTEM_NAME SLES12
+      module purge
+      module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
-      module load GEOSenv
-   endif
+      module load GEOSenv   endif
 
    # Add any other things you want with interactive shells here
 
