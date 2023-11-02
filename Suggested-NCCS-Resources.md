@@ -81,9 +81,7 @@ To   switch to a different default shell (`csh`, `tcsh`, `ksh`), contact `suppor
 
 Users are recommended to configure their shell start up files as below.
 
-<details>
-
-<summary>Recommended .bashrc for NCCS</summary>
+##### Recommended .bashrc for NCCS
 
 ```bash
 umask 0022
@@ -118,12 +116,8 @@ then
 fi
 ```
 
-</details>
 
-
-<details>
-
-<summary>Recommended .tcshrc for NCCS</summary>
+##### Recommended .tcshrc for NCCS
 
 ```csh
 umask 0022
@@ -154,9 +148,6 @@ if ($?prompt) then
 
 endif
 ```
-
-</details>
-
 
 
 ### 3.2  Passwordless SSH/SCP between NCCS Systems
