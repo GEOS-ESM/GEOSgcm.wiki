@@ -106,7 +106,7 @@ then
    else
       export LMOD_SYSTEM_NAME=SLES12
       module purge
-      module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
+      module unuse -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
       module load GEOSenv
    fi
@@ -140,7 +140,7 @@ if ($?prompt) then
    else
       setenv LMOD_SYSTEM_NAME SLES12
       module purge
-      module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
+      module unuse -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
       module load GEOSenv   endif
 
