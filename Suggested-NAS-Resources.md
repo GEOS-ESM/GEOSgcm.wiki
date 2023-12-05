@@ -4,8 +4,9 @@ https://www.nas.nasa.gov/hecc/support/kb/new-user-orientation-161/
 
 ## Logging into NAS
 
-It is highly recommended you go through each step under this page:
 https://www.nas.nasa.gov/hecc/support/kb/logging-in-91/
+
+It is highly recommended you go through each step under the page above.
 
 ### Shell configuration
 
