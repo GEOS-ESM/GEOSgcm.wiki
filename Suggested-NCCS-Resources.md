@@ -142,7 +142,8 @@ if ($?prompt) then
       module purge
       module unuse -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
       module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
-      module load GEOSenv   endif
+      module load GEOSenv
+   endif
 
    # Add any other things you want with interactive shells here
 
