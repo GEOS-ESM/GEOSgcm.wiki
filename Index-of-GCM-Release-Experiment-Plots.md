@@ -16,3 +16,5 @@ Tag | Replay/Forecasts                       | EMIP         | REMIP |  AMIP | Co
 
 #### For more information or questions regarding the table above, please contact:
 Scott Rabenhorst (`scott.d.rabenhorst@nasa.gov`) or Jacob Campbell (`jacob.campbell@nasa.gov`) of the GMAO team.
+
+<!-- footer: "" -->
