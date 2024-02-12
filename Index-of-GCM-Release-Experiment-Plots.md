@@ -1,7 +1,7 @@
 
 ### List of Official GCM Releases
 Tag | Replay/Forecasts                       | EMIP         | REMIP |  AMIP | Coupled | Notes
-:------: | :--------:                  | :---------:         | :----------:    | :-------:     | :------:     | :---------:     |
+:------: | :--------:                  | :---------:         | :----------:    | :-------:     | :------:     | :--------:                  |
 **v10.21.x**   | [v10.21.1 X46 Replay](https://gmao.gsfc.nasa.gov/intranet/research/modeling/agcm/geos5/JM_v10.21.0_GOCART2G_L072_C360_RepX46a/) | None | None | None | None |
 **v10.22.x**   | [v10.22.1 X46 Replay](https://gmao.gsfc.nasa.gov/intranet/research/modeling/agcm/geos5/JM_v10.22.1_L072_C360_RepX46a/) |  [v10.22.1](https://gmao.gsfc.nasa.gov/intranet/research/modeling/agcm/geos5/JM_v10.22.1_C180_EMIP/)    | None | [v10.22.2](https://gmao.gsfc.nasa.gov/intranet/research/modeling/agcm/geos5/JM_v10.22.2_L072_C180_AMIP/) | None |
 **v10.23.x**   | N/A |  [v10.23.0](https://gmao.gsfc.nasa.gov/intranet/research/modeling/agcm/geos5/JM_v10.23.0_C180_EMIP/)    | None | None | None |
