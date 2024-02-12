@@ -16,7 +16,7 @@ Per that page:
 
 ## 2 Logging in to NCCS
 
-As soon as you receive the credential (`USERNAME`,  `password`, token) to use `discover`, you can access the paltform from your workstation by issuing the command:
+As soon as you receive the credential (`USERNAME`,  `password`, token) to use `discover`, you can access the platform from your workstation by issuing the command:
 
 ```
 ssh -XY <USERNAME>@login.nccs.nasa.gov
@@ -54,7 +54,7 @@ Host login.nccs.nasa.gov
    ServerAliveInterval 30
    PKCS11Provider /usr/lib/ssh-keychain.dylib
 
-host discover discover?? discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov dataportal.nccs.nasa.gov adapt.nccs.nasa.gov
+host discover discover?? discover-mil discover.nccs.nasa.gov dirac dirac.nccs.nasa.gov dataportal.nccs.nasa.gov adapt.nccs.nasa.gov
    User                <USERNAME>
    LogLevel            Quiet
    ProxyCommand        ssh -l <USERNAME> login.nccs.nasa.gov direct %h
