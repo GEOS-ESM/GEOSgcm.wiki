@@ -170,6 +170,8 @@ Copy the file `id_rsa.pub` into `authorized_keys` in the same directory:
 cat id_rsa.pub >> authorized_keys
 ```
 
+NOTE: If you have instead an `id_ed25519.pub` key use that instead. Both will work.
+
 #### Passwordless access to dirac (if you have dirac account)
 
 NOTE: This section is only needed if you have an account on dirac. If you do not, you can skip this
