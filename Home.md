@@ -428,6 +428,16 @@ From the head node, run the `parallel_build.csh` script:
 ```
 Doing so will checkout all the external repositories of the model and build it. When done, the resulting model build will be found in `build/` and the installation will be found in `install/` with setup scripts like `gcm_setup` and `fvsetup` in `install/bin`.
 
+##### Build for SLES15 (NCCS)
+
+Note that at NCCS there are currently two OSs, SLES12 and SLES15. Because of this, if you build on SLES12, you must run on SLES12, and the same for SLES15. So, if you want to run on SLES15 compute nodes (i.e., Milans), you need to pass in `-mil` to `parallel_build.csh`:
+
+```
+./parallel_build.csh -mil
+```
+
+This is because, by default, `parallel_build.csh` defaults to building on SLES12 nodes at the moment.
+
 ##### Develop Version of GEOS GCM
 
 `parallel_build.csh` provides a special flag for checking out the
