@@ -75,7 +75,7 @@ module load stack-python/3.10.13
 Next, load the modules needed to build GEOSgcm:
 
 ```
-module load esmf python py-pyyaml py-numpy pflogger fargparse zlib-ng cmake
+module load esmf python py-pyyaml py-numpy pflogger fargparse zlib-ng cmake mepo
 ```
 
 ## Clone GEOSgcm
