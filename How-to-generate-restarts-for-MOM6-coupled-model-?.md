@@ -17,7 +17,7 @@ and suffix in names of restart files:
 rename .e20210630_00z.Icarus-3_3_p2.a180x1080_o1440x1080.newtile_CF0180x6C_DE0360xPE0180.nc4 '' *.e20210630_00z.Icarus-3_3_p2.a180x1080_o1440x1080.newtile_CF0180x6C_DE0360xPE0180.nc4
 ```
 
-## 2 `cap_retart`
+## 2 `cap_restart`
 Create a `cap_restart` that records the date of the restarts in the format (in one line):
 
 ```
