@@ -36,9 +36,16 @@ A SLES15-compatible GEOSgcm v10 tag is:
 v10.26.0+sles15
 ```
 
-## R21C
+## M21C
+
+The M21C code base is still under development. It is based on GEOSgcm v10.26.0,
+so updates will be possible, but this is waiting until all other work is done on
+the system.
 
 ## S2S v3
+
+There is CVS tag of S2S that is under testing now for SLES15 compatibility. This
+space will be updated when this tag is tested and confirmed as working.
 
 ## Icarus
 
