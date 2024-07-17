@@ -29,3 +29,18 @@ cmake --build build-SLES15 --target install -j 6
 ```
 
 ## GEOSgcm v10
+
+A SLES15-compatible GEOSgcm v10 tag is:
+
+```
+v10.26.0+sles15
+```
+
+## R21C
+
+## S2S v3
+
+## Icarus
+
+## Ganymed
+
