@@ -103,11 +103,10 @@ Next we will ask which processor type you wish to run on. This question is only 
 
 ```
 Enter the Processor Type you wish to run on:
-   hasw (Haswell)
-   sky  (Skylake) (default)
-   cas  (Cascade Lake)
-
+   mil (Milan) (default)
 ```
+
+Note: Above is what will be seen if built on SLES15 at NCCS.
 
 ### 7 Selection of the Coupled Ocean Model
 Next it will ask if you want to run the coupled ocean model. If you wish to, we refer you to other documentation for the [setting up coupled model.](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model)
