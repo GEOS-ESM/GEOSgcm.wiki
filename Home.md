@@ -261,9 +261,14 @@ Finally, you'll see an if-block, this block is used for things you'd like in bas
 
 In your `.bashrc` or `.tcshrc` or other rc file add a line _**in the interactive-only section**_ (as shown above):
 
-##### NCCS
+##### NCCS (SLES12)
 ```
 module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES12
+```
+
+##### NCCS (SLES15)
+```
+module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
 ```
 
 ##### NAS
@@ -424,19 +429,20 @@ cd GEOSgcm
 
 From the head node, run the `parallel_build.csh` script:
 ```
-./parallel_build.csh
-```
-Doing so will checkout all the external repositories of the model and build it. When done, the resulting model build will be found in `build/` and the installation will be found in `install/` with setup scripts like `gcm_setup` and `fvsetup` in `install/bin`.
-
-##### Build for SLES15 (NCCS)
-
-Note that at NCCS there are currently two OSs, SLES12 and SLES15. Because of this, if you build on SLES12, you must run on SLES12, and the same for SLES15. So, if you want to run on SLES15 compute nodes (i.e., Milans), you need to pass in `-mil` to `parallel_build.csh`:
-
-```
 ./parallel_build.csh -mil
 ```
 
-This is because, by default, `parallel_build.csh` defaults to building on SLES12 nodes at the moment.
+As you passed in the `-mil` option, this will build on the SLES15 Milan nodes at NCCS (which is recommended). This command will checkout all the external repositories of the model and build it. When done, the resulting model build will be found in `build-SLES15/` and the installation will be found in `install-SLES15/` with setup scripts like `gcm_setup` and `fvsetup` in `install-SLES15/bin`.
+
+##### Build for SLES12 (NCCS)
+
+Note that at NCCS there are currently two OSs, SLES12 and SLES15. Because of this, if you build on SLES12, you must run on SLES12, and the same for SLES15. So, if you want to run on SLES12 compute nodes (i.e., Cascade Lakes), you should to pass in `-cas` to `parallel_build.csh`:
+
+```
+./parallel_build.csh -cas
+```
+
+You will end up with `install-SLES12/` and `build-SLES12/` directories.
 
 ##### Develop Version of GEOS GCM
 
@@ -444,7 +450,7 @@ This is because, by default, `parallel_build.csh` defaults to building on SLES12
 development branches of GEOSgcm_GridComp, GEOSgcm_App, GMAO_Shared, and GEOS_Util. If you run:
 
 ```
-./parallel_build.csh -develop
+./parallel_build.csh -mil -develop
 ```
 then `mepo` will run:
 
@@ -456,16 +462,16 @@ mepo develop GEOSgcm_GridComp GEOSgcm_App GMAO_Shared GEOS_Util
 
 To obtain a debug version, you can run 
 ```
-./parallel_build.csh -debug
+./parallel_build.csh -mil -debug
 ```
-which will build with debugging flags. This will build in `build-Debug/` and install into `install-Debug/`.
+which will build with debugging flags. This will build in `build-Debug-SLES15/` and install into `install-Debug-SLES15/`.
 
 ##### Do not create and install source tarfile with parallel_build
 
 Note that running with `parallel_build.csh` will create and install a tarfile of the source code at build time. If you wish to avoid
 this, run `parallel_build.csh` with the `-no-tar` option:
 ```
-./parallel_build.csh -no-tar
+./parallel_build.csh -no-tar ...
 ```
 
 ##### Passing additional CMake options to `parallel_build.csh`
@@ -478,7 +484,7 @@ For example, if you want to build a develop Debug build on Cascade Lake while tu
 2018 options:
 
 ```
-parallel_build.csh -develop -debug -cas -- -DSTRATCHEM_REDUCED_MECHANISM=ON -DUSE_CODATA_2018_CONSTANTS=ON
+parallel_build.csh -develop -debug -mil -- -DSTRATCHEM_REDUCED_MECHANISM=ON -DUSE_CODATA_2018_CONSTANTS=ON
 ```
 
 As noted above all the "regular" `parallel_build.csh` options must be listed before the `--` flag.
@@ -486,6 +492,8 @@ As noted above all the "regular" `parallel_build.csh` options must be listed bef
 #### 3.3.2 Manual Build - Multiple Steps for Building the Model
 
 The steps detailed below are essentially those that `parallel_build.csh` performs for you. Either method should yield identical executable.
+
+NOTE: To build and run on SLES15 at NCCS, you will want to do all these steps either on `discover-mil` or on an interactive Milan node.
 
 ##### Mepo
 
