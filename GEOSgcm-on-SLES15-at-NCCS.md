@@ -38,11 +38,46 @@ cmake --build build-SLES15 --target install -j 6
 
 ## GEOSgcm v10
 
-A SLES15-compatible GEOSgcm v10 tag is:
+A SLES15-compatible GEOSgcm v10 tag is
+[v10.26.1](https://github.com/GEOS-ESM/GEOSgcm/releases/tag/v10.26.1)
+
+### Getting the code
 
 ```
-v10.26.XXXXXX
+mepo clone -b v10.26.1 git@github.com:GEOS-ESM/GEOSgcm.git
 ```
+
+### Compiling for SLES15
+
+#### parallel_build.csh
+
+To build for SLES15 using `parallel_build.csh` you must run with the `-mil` option (along with any other options you use), e.g.:
+
+```
+./parallel_build.csh -mil (... any extra options ...)
+```
+
+The `-mil` option tells `parallel_build.csh` to submit to the Milan nodes which
+are SLES15. When complete, you should have `build-SLES15/` and `install-SLES15/`
+directories.
+
+#### Building by hand
+
+To compile on SLES15, you will need to build on SLES15. For this, grab a Milan
+node interactively and use the normal sequence of GEOSgcm build:
+
+```
+source @env/g5_modules.sh
+cmake -B build-SLES15 -S . --install-prefix=$(pwd)/install-SLES15 (... any extra CMake options ...)
+cmake --build build-SLES15 --target install -j 6
+```
+
+### Differences between SLES12 and SLES15
+
+Unlike GEOSgcm v11, v10 (and older tags) seem to be non-zero-diff between
+Cascade Lake and Milan. That is, you will not get the same results running on
+SLES12 and SLES15. We do not know why this is, but it either has to do with
+newer compiler flags in v11 or some fix in the Physics changes that came in v11.
 
 ## M21C
 
