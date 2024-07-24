@@ -10,6 +10,13 @@ The [recommended NCCS shell configurations](https://github.com/GEOS-ESM/GEOSgcm/
 should do this automatically for you, though of course a `module purge` will
 remove `GEOSenv` from your environment.
 
+## Python Note
+
+Note that on SLES15 Python2 *DOES NOT EXIST*. As such, any Python2 scripts in
+the codebase will not work. This is most likely to be seen in the `f2py` scripts
+which when building on SLES15 will be disabled. This is a known issue and is
+being worked on.
+
 ## GEOSgcm v11
 
 Any GEOSgcm v11 tag from v11.3.1 should build and run on SLES15. As usual we recommend the latest GEOSgcm v11 tag (v11.6.0 as of writing).
@@ -84,7 +91,8 @@ newer compiler flags in v11 or some fix in the Physics changes that came in v11.
 The M21C code base is still under development. It is based on GEOSgcm v10.26.0,
 so updates will be possible, but this is waiting until all other work is done on
 the system. So while there are instructions below, they are only preliminary and
-the branches used can and probably will move over time.
+the branches used will move over time. (Indeed, by the time you read this, the
+codebase might have changed. Please be aware of this.)
 
 Moreover, the M21C code base is most likely not yet fully compatible with
 SLES15. There is a good chance `GEOSgcm.x` will run, but the full ADAS system
@@ -106,5 +114,47 @@ space will be updated when this tag is tested and confirmed as working.
 
 ## Icarus
 
+A tag based on `Icarus-3_4` has been made and shown to *build* on SLES15. You
+can get the tag via:
+
+```
+cvs co -r Icarus-3_4-SLES15 Icarus
+```
+
+You can then build on SLES15 with:
+```
+cd GEOSagcm/src
+./parallel_build.csh -mil
+```
+
+and on SLES12 with:
+
+```
+cd GEOSagcm/src
+./parallel_build.csh -cas
+```
+
+(NOTE: If no `-cas` or `-mil` is given, the script will default to `-mil` in
+this case.)
+
+### Python Warning
+
+NOTE: This tag still has many Python2 scripts and *all* `f2py` scripts are
+disabled. There is a hope as `f2py` scripts in GEOSgcm v11+ are updated to
+Python3, changed can be backported to Icarus and the tag updated.
+
+
 ## Ganymed
 
+There is a CVS tag of `Ganymed-4_0` that was shown to build under SLES15. The
+tag is `Ganymed-4_0-SLES15` and can be checked out with:
+
+```
+cvs co -r Ganymed-4_0-SLES15 Ganymed
+```
+
+### Python Warning
+
+NOTE: This tag still has many Python2 scripts and *all* `f2py` scripts are
+disabled. There is a hope as `f2py` scripts in GEOSgcm v11+ are updated to
+Python3, changed can be backported to Ganymed and the tag updated.
