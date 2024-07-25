@@ -38,7 +38,7 @@ containing 2-degree cubed sphere restarts and their corresponding `cap_restart` 
 ```
 which says they are for 2000-04-14 at 21z. 
 
-NOTE: You should *NOT* use these for science as they are more for testing. If you wish to create your own restarts, you can use [`remap_restarts.py`](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts.py). If you do that, you'll need to rename there restarts and provide a `cap_restart` file.
+NOTE: You should *NOT* use these for science as they are more for testing. If you wish to create your own restarts, you can use [`remap_restarts.py`](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts-package). If you do that, you'll need to rename there restarts and provide a `cap_restart` file.
 
 The model *requires* the following restarts:
 ```
