@@ -88,24 +88,26 @@ newer compiler flags in v11 or some fix in the Physics changes that came in v11.
 
 ## M21C
 
-The M21C code base is still under development. It is based on GEOSgcm v10.26.0,
-so updates will be possible, but this is waiting until all other work is done on
-the system. So while there are instructions below, they are only preliminary and
-the branches used will move over time. (Indeed, by the time you read this, the
-codebase might have changed. Please be aware of this.)
+NOTE: The M21C code base is still under development. Tags and branches used in
+this model might change on a daily basis.
 
-Moreover, the M21C code base is most likely not yet fully compatible with
+The M21C branches of GEOSadas and GEOSgcm, called `R21C`, should now build on
+SLES15. Note that since the M21C GCM is based on v10.26, it should build and run
+on SLES15. That said, the M21C code base is most likely not yet *fully* compatible with
 SLES15. There is a good chance `GEOSgcm.x` will run, but the full ADAS system
 needs updates for Python3 as well as any embedded SLURM references to, say,
 Cascade Lake, need updating for Milan.
 
-If you'd like to try, however, you can get the code with:
+### Building for SLES15
+
+As above, after cloning, you can build with `parallel_build.csh`:
 
 ```
-mepo clone -b GEOSadas-5.30.3-M21C-1 git@github.com:GEOS-ESM/GEOSadas.git
-mepo checkout-if-exists feature/mathomp4/update-R21C-for-sles15
+cd GEOSadas
 ./parallel_build.csh -mil
 ```
+
+or by hand following the instructions above.
 
 ## S2S v3
 
