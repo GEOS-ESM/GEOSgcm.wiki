@@ -26,10 +26,12 @@ yyyymmdd hhmmss
 
 ## 3 Run the Remap Script
 Run `GEOSgcm/install/bin/remap_restarts.py` from your [build](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-build), or use following sample template.
+
+[Remap Restarts Package](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts-package)
 ```
 #
-# This template file can be filled with questionary (preferable) : [Remap Restarts Package](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts-package)
-# or manually (see below example for MOM5 ICA C180 to MOM6 C12 NL3)
+# This template file can be filled with questionary from Remap Restarts Package as a preferable option due to often script changes
+# or manually (see below example for MOM5 ICA C180 to MOM6 C12 NL3 example)
 #  Note: In example below user changes `out_dir` path and `account`
 #
 
@@ -105,6 +107,6 @@ slurm_pbs:
 Once all (atmosphere and sea ice) restarts have been generated, copy them to the experiment location and [run](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-run). 
 If MOM6 ocean is starting from climatology, use [this](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml). Otherwise provide restarts and again, follow instructions provided [here](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml) to properly configure.
 
-## 5 Other[MOM6 restart](https://github.com/GEOS-ESM/GEOSgcm/wiki/Coupled-model-configurations-(GEOS-MOM6)) options
+**Other [MOM6 restart](https://github.com/GEOS-ESM/GEOSgcm/wiki/Coupled-model-configurations-(GEOS-MOM6)) options**
 
 
