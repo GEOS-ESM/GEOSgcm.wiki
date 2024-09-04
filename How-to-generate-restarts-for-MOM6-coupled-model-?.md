@@ -28,8 +28,9 @@ yyyymmdd hhmmss
 Run `GEOSgcm/install/bin/remap_restarts.py` from your [build](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-build), or use following sample template.
 ```
 #
-# This template file can be filled with questionary or manually
-#
+# This template file can be filled with questionary (preferable) : [Remap Restarts Package](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts-package)
+# or manually (see below example for MOM5 ICA C180 to MOM6 C12 NL3)
+#  Note: In example below user changes `out_dir` path and `account`
 #
 
 input:
@@ -38,12 +39,16 @@ input:
     hydrostatic: 0
   shared:
     MERRA-2: false
+    stretch: false
+    # (coupled) ocean model: data, MOM5, MOM6
+    omodel: MOM5
     agrid: C180
-    bcs_dir: /discover/nobackup/projects/gmao/ssd/aogcm/atmosphere_bcs/Icarus/MOM5//CF0180x6C_TM1440xTM1080/
-    expid: ''
-    ogrid: 1440X1080
-    rst_dir: /discover/nobackup/sakella/restarts/restarts_S2S_19Nov2022/
-    yyyymmddhh: '2021063021'
+    bc_base: /discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles
+    bc_version: ICA
+    expid: M2OCEAN_S2SV3
+    ogrid: 1440x1080
+    rst_dir: /discover/nobackup/projects/gmao/SIteam/Remapping_Test_Cases/s2sv3Toc12MOM6/inputs
+    yyyymmddhh: '1982010100'
   surface:
     zoom: '2'
     wemin: '26'
@@ -52,35 +57,44 @@ input:
     # if catch_tilefile is null, it searches bcs_dir
     catch_tilefile:
 output:
+  output:
   shared:
-    agrid: C180
-    bcs_dir: /discover/nobackup/projects/gmao/ssd/aogcm/atmosphere_bcs/Icarus-NLv3/MOM6//CF0180x6C_TM1440xTM1080_newtopo/
-    expid: test1
-    ogrid: 1440X1080
-    out_dir: /discover/nobackup/sakella/restarts/restarts_S2S_19Nov2022/output/
+    label: true
+    # SG001,SG002
+    stretch: false
+    # (coupled) ocean model: data, MOM5, MOM6
+    omodel: MOM6
+    agrid: C12
+    bc_base: /discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles
+    bc_version: NL3
+    expid: ''
+    ogrid: 72x36
+    out_dir: /discover/nobackup/$USER/remap_output
   air:
     # remap upper air or not
     remap: true
     nlevel: '72'
+    agcm_import_rst: false
   surface:
     split_saltwater: true
-    surflay: 50.0
+    surflay: 50.
     wemin: '13'
     # remap lake, saltwater, landicet
     remap_water: true
     # remap catch(cn)
     remap_catch: true
-    # if catch_tilefile is null, it searches bcs_dir
+    # if catch_tilefile is null, it searches bc_dir
     catch_tilefile:
+    # the name of ease grid
+    EASE_grid:
   analysis:
     bkg: false
     aqua: true
-    lcv: true
-
-slurm:
-  account: g0613
+    lcv: false
+slurm_pbs:
+  account: Account number user is charging  
   qos: debug
-  constraint: sky
+  partition: ''
 ```
 
 **Be sure to**:
@@ -90,5 +104,7 @@ slurm:
 ## 4 Copy the Restart Files in the Experiment Directory
 Once all (atmosphere and sea ice) restarts have been generated, copy them to the experiment location and [run](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-run). 
 If MOM6 ocean is starting from climatology, use [this](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml). Otherwise provide restarts and again, follow instructions provided [here](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml) to properly configure.
+
+## 5 Other[MOM6 restart](https://github.com/GEOS-ESM/GEOSgcm/wiki/Coupled-model-configurations-(GEOS-MOM6)) options
 
 
