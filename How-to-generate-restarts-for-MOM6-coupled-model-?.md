@@ -30,9 +30,10 @@ Run `GEOSgcm/install/bin/remap_restarts.py` from your [build](https://github.com
 [Remap Restarts Package](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts-package)
 ```
 #
-# This template file can be filled with questionary from Remap Restarts Package as a preferable option due to often script changes
-# or manually (see below example for MOM5 ICA C180 to MOM6 C12 NL3 example)
-#  Note: In example below user changes `out_dir` path and `account`
+# The remap restart package questionnaire will populate this template file, create remap_params.yaml. 
+# This is a preferable option due to the frequent script changes. 
+# It can be done manually; see the example below for MOM5 ICA C180 to MOM6 C12 NL3. 
+# Note: In the example below, the user changes the `out_dir` path and `account.`
 #
 
 input:
