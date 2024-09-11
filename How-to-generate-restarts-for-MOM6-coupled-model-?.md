@@ -24,10 +24,31 @@ Create a `cap_restart` that records the date of the restarts in the format (in o
 yyyymmdd hhmmss
 ```
 
-## 3 Run the Remap Script
+## 3 Run the Remap Restart Script
 Run `GEOSgcm/install/bin/remap_restarts.py` from your [build](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-build), or use following sample template.
 
 [Remap Restarts Package](https://github.com/GEOS-ESM/GEOS_Util/wiki/remap_restarts-package)
+```
+Coupled model relevant restarts:
+```
+`openwater_internal_rst` - this file will be created with the remap restarts package
+
+`seaicethermo_internal_rst` - this file will be created with the remap restarts package
+
+`seaice_internal_rst` - this file will not be created with the remap restarts package
+
+`seaice_import_rst` - this file will not be created with the remap restarts package
+
+`ocean_internal_rst` - this file will not be created with the remap restarts package
+
+RESTARTS/ - directory with other relevant coupled model run restarts ( e.g., land, lake, upper atmosphere )
+
+There is no ( scientifically viable) way to remap some of the coupled model run relevant restarts. User has to take them from somewhere. 
+
+These two files, `seaice_internal_rst` and `seaice_import_rst`, are on the ocean grid, so technically they are different from those surface restarts on tiles. If the user doesn't have these files they can easily be bootstrapped in the model setup. 
+
+`ocean_internal_rst` is also on the ocean grid. It can also be bootstrapped in the model setup. In the case of using the bootstrapped option to obtain this restart the user will require a longer time scale to spin it up. 
+
 ```
 #
 # The remap restart package questionnaire will populate this template file, create remap_params.yaml. 
