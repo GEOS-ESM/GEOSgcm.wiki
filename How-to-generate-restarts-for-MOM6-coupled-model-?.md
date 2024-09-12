@@ -41,7 +41,7 @@ Coupled model relevant restarts:
 
 `ocean_internal_rst` - this file will not be created with the remap restarts package
 
-RESTART/ - directory with MOM and CICE specific restart files. There is no (scientifically viable) way to remap them. User has to take them from somewhere. For MOM6, its restarts can be bootstrapped from WOA T and S climatology.  
+RESTART/ - directory with MOM and CICE specific restart files. There is no (scientifically viable) way to remap them. User has to take them from somewhere. For MOM6, its restarts can be bootstrapped from WOA T and S climatology. WOA18 file can be found here: `/discover/nobackup/projects/gmao/bcs_shared/make_bcs_inputs/ocean/MOM6/common/WOA18_decav_TPOTS_monthly_fulldepth_01.nc`
 
 These two files, `seaice_internal_rst` and `seaice_import_rst`, are on the ocean grid, so technically they are different from those surface restarts on tiles. If the user doesn't have these files they can easily be bootstrapped in the model setup. 
 
