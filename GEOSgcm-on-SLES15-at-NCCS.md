@@ -88,13 +88,13 @@ newer compiler flags in v11 or some fix in the Physics changes that came in v11.
 
 ## M21C
 
-The latest M21C testing tag, `GEOSadas-5.30.3-M21C-2`:
+The latest M21C testing tag, `GEOSadas-5.30.3-M21C-3`:
 
-https://github.com/GEOS-ESM/GEOSadas/releases/tag/GEOSadas-5.30.3-M21C-2
+https://github.com/GEOS-ESM/GEOSadas/releases/tag/GEOSadas-5.30.3-M21C-3
 
-should now be able to *build* for SLES15. Note that since the M21C GCM is based
+as well as `GEOSadas-5.30.3-M21C-2` should now be able to *build* for SLES15. Note that since the M21C GCM is based
 on v10.26, the GCM (aka `GEOSgcm.x`) should run on SLES15. That said, the M21C
-code base is most likely not yet *fully* compatible with SLES15, but the full
+code base is most likely not yet *fully* compatible with SLES15, as the full
 ADAS system needs updates for Python3 as well as any embedded SLURM references
 to, say, Cascade Lake, need updating for Milan.
 
