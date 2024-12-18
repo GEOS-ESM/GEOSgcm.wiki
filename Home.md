@@ -24,6 +24,16 @@ To learn more about `mepo`, consult the following links:
 * [Suggested workflow for Science development](https://github.com/GEOS-ESM/mepo/wiki/Workflow:-Science-Development)
 * [Presentation about mepo](https://github.com/GEOS-ESM/mepo/wiki/files/MEPO-2020Nov19.pptx)
 
+#### Recommened mepo settings for GEOSgcm
+
+We *HIGHLY* recommend using blobless clones with mepo, especially on discover, but it is generally good advice everywhere. To do this run:
+
+```
+mepo config set clone.partial blobless
+```
+
+which will add an entry to `~/.mepoconfig` which sets it up to use [blobless clones](https://github.blog/open-source/git/get-up-to-speed-with-partial-clone-and-shallow-clone/).
+
 ### 1.3 Fixtures
 
 A "fixture" is what we call the "base" repository of the GEOS GCM (GEOSgcm).
