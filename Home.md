@@ -24,7 +24,7 @@ To learn more about `mepo`, consult the following links:
 * [Suggested workflow for Science development](https://github.com/GEOS-ESM/mepo/wiki/Workflow:-Science-Development)
 * [Presentation about mepo](https://github.com/GEOS-ESM/mepo/wiki/files/MEPO-2020Nov19.pptx)
 
-#### Recommened mepo settings for GEOSgcm
+#### Recommended mepo settings for GEOSgcm
 
 We *HIGHLY* recommend using blobless clones with mepo, especially on discover, but it is generally good advice everywhere. To do this run:
 
