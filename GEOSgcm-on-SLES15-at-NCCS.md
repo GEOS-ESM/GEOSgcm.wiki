@@ -86,6 +86,10 @@ Cascade Lake and Milan. That is, you will not get the same results running on
 SLES12 and SLES15. We do not know why this is, but it either has to do with
 newer compiler flags in v11 or some fix in the Physics changes that came in v11.
 
+NOTE: Since Cascade Lakes have been added to SLES15, we have confirmed that
+Cascade Lake on SLES12 gives the same results (zero-diff) to Cascade Lake on SLES 15.
+So the issue seems to be processor-related, rather than OS.
+
 ## M21C
 
 The latest M21C testing tag, `GEOSadas-5.30.3-M21C-3`:
