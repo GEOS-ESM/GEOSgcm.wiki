@@ -54,7 +54,7 @@ NOTE: The above code uses the `bokeh` backend and the image was produced by savi
 
 As you can see from the above image, UXarray by default does not plot data that crosses the antimeridian. Thus, you get artifacts on the edges. 
 
-UXarray has [different methods](https://uxarray.readthedocs.io/en/latest/user-guide/mpl.html#handling-periodic-elements) for handling this. The default is `perodic_elements='exclude'` which is the fastest method. If you desire these elements plotted, you can set `periodic_elements='split'. For example:
+UXarray has [different methods](https://uxarray.readthedocs.io/en/latest/user-guide/mpl.html#handling-periodic-elements) for handling this. The default is `perodic_elements='exclude'` which is the fastest method. If you desire these elements plotted, you can set `periodic_elements='split'`. For example:
 
 ```python
 uxds['var'][0].plot.polygons(
