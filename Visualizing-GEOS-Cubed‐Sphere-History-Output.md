@@ -81,12 +81,13 @@ which leads to the following image:
 
 Note that using `split` has a performance penalty. In testing the above code with `%%time`, the original image took:
 ```
-CPU times: user 1.53 s, sys: 158 ms, total: 1.69 s
-Wall time: 1.71 s
+CPU times: user 1.5 s, sys: 53.7 ms, total: 1.55 s
+Wall time: 1.55 s
 ```
 while with `split`:
 ```
-CPU times: user 20.3 s, sys: 334 ms, total: 20.6 s
-Wall time: 20.7 s
+CPU times: user 20.6 s, sys: 444 ms, total: 21 s
+Wall time: 21.2 s
 ```
+
 UXarray estimates a roughly 20x performance penalty for using `split` so use with caution.
