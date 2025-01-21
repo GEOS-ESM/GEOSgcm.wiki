@@ -8,7 +8,8 @@ The [Panoply visualization software](https://www.giss.nasa.gov/tools/panoply/) h
 
 Below is an image of `T2M` from a GEOS CS C360 output file. The data is visualized using the `viridis` colormap.
 
-![t2m_panoply](https://github.com/user-attachments/assets/b0e12fe6-40e0-4774-994e-2affe6bb6ea5)
+![t2m_panoply_countries](https://github.com/user-attachments/assets/53b88249-207b-4832-a8c7-4ac08b93a224)
+
 
 ## UXarray (Python)
 
