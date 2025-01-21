@@ -24,12 +24,22 @@ and as versions change, so can some of the code. All code below was run with ver
 
 ```python
 import uxarray as ux
+import geoviews as gv
 import geoviews.feature as gf
+import cartopy
+import cartopy.feature as cf
 import cartopy.crs as ccrs
+
+graticules = cf.NaturalEarthFeature(
+    category='physical',
+    name='graticules_15',
+    scale='50m')
 
 features = gf.coastline(
     projection=ccrs.PlateCarree(), line_width=1, scale="50m"
-) * gf.states(projection=ccrs.PlateCarree(), line_width=1, scale="50m")
+) * gf.borders(
+    projection=ccrs.PlateCarree(), line_width=1, scale="50m"
+) * gv.Feature(graticules, group='Lines')
 
 file_path = r"/path/to/file.nc4"
 
@@ -46,7 +56,7 @@ uxds['var'][0].plot.polygons(
 
 Using the above code with a GEOS CS C360 `T2M` output (same as used for Panoply above) produces the following visualization. 
 
-![t2m_uxarray](https://github.com/user-attachments/assets/6c507bb1-7d5f-4a71-8946-135c8cb3c154)
+![t2m_uxarray](https://github.com/user-attachments/assets/fa20ba49-d107-4689-845b-b8c687a48e56)
 
 NOTE: The above code uses the `bokeh` backend and the image was produced by saving from it. You can also use `backend='matplotlib'` to produce a matplotlib image.
 
@@ -66,7 +76,7 @@ uxds['var'][0].plot.polygons(
 ```
 which leads to the following image:
 
-![t2m_uxarray_split](https://github.com/user-attachments/assets/b7f6dcff-ada4-45dc-a239-202fe122533c)
+![t2m_uxarray_split](https://github.com/user-attachments/assets/0a455862-4cdc-4d92-8880-7320414e6c3b)
 
 Note that using `split` has a performance penalty. In testing the above code with `%%time`, the original image took:
 ```
