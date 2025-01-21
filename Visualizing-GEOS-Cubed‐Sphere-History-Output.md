@@ -8,7 +8,7 @@ The [Panoply visualization software](https://www.giss.nasa.gov/tools/panoply/) h
 
 Below is an image of `T2M` from a GEOS CS C360 output file. The data is visualized using the `viridis` colormap.
 
-
+![t2m_panoply](https://github.com/user-attachments/assets/b0e12fe6-40e0-4774-994e-2affe6bb6ea5)
 
 ## UXarray (Python)
 
@@ -46,6 +46,7 @@ uxds['var'][0].plot.polygons(
 
 Using the above code with a GEOS CS C360 `T2M` output (same as used for Panoply above) produces the following visualization. 
 
+![t2m_uxarray](https://github.com/user-attachments/assets/6c507bb1-7d5f-4a71-8946-135c8cb3c154)
 
 NOTE: The above code uses the `bokeh` backend and the image was produced by saving from it. You can also use `backend='matplotlib'` to produce a matplotlib image.
 
@@ -65,6 +66,7 @@ uxds['var'][0].plot.polygons(
 ```
 which leads to the following image:
 
+![t2m_uxarray_split](https://github.com/user-attachments/assets/b7f6dcff-ada4-45dc-a239-202fe122533c)
 
 Note that using `split` has a performance penalty. In testing the above code with `%%time`, the original image took:
 ```
