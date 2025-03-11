@@ -35,6 +35,10 @@ Coupled model relevant restarts:
 
 `seaicethermo_internal_rst` - this file will be created with the remap restarts package
 
+`seaicethermo_import_rst` - this file will be created with the remap restarts package when coupled to CICE6
+
+`saltwater_import_rst` - this file will be created with the remap restarts package when coupled to CICE6
+
 `seaice_internal_rst` - this file will not be created with the remap restarts package
 
 `seaice_import_rst` - this file will not be created with the remap restarts package
