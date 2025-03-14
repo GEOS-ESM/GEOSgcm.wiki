@@ -1,5 +1,3 @@
-# Spack for GEOSgcm Benchmark
-
 This document outlines how to install GEOSgcm using Spack. 
 
 Note: in this example, we will be using the `gcc@14.2.0` compiler. This is being chosen
