@@ -356,9 +356,9 @@ Note, the email address you set above should be an address your GitHub account k
 
 To clone the GEOSgcm code using the SSH url (starts with `git@github.com`), issue the command:
 ```
-git clone -b vX.Y.Z git@github.com:GEOS-ESM/GEOSgcm.git
+git clone -b v11.7.0 git@github.com:GEOS-ESM/GEOSgcm.git
 ```
-where `vX.Y.Z` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
+where `v11.7.0` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
 
 ##### Permission denied (publickey)
 
@@ -405,9 +405,9 @@ which should fix the issue.
 To clone the model through HTTPS you run:
 
 ```
-git clone -b vX.Y.Z https://github.com/GEOS-ESM/GEOSgcm.git
+git clone -b v11.7.0 https://github.com/GEOS-ESM/GEOSgcm.git
 ```
-where `vX.Y.Z` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
+where `v11.7.0` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
 
 Note that if you use the HTTPS URL and have 2FA set up on GitHub, you will need
 to use [personal access
@@ -418,9 +418,9 @@ as a password.
 
 You can also use the [GitHub CLI](https://cli.github.com/) with:
 ```
-gh repo clone GEOS-ESM/GEOSgcm -- -b vX.Y.Z
+gh repo clone GEOS-ESM/GEOSgcm -- -b v11.7.0
 ```
-where `vX.Y.Z` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
+where `v11.7.0` is a tag from a [GEOSgcm release](https://github.com/GEOS-ESM/GEOSgcm/releases). Note if you don't use `-b`, you will get the `main` branch and that can change from day-to-day.
 
 Note that when you first use `gh`, it will ask what your preferred git protocol
 is (https or ssh) to use "underneath". The caveats above will apply to whichever
