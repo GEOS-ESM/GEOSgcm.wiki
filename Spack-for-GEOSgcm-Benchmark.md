@@ -1,3 +1,5 @@
+# Spack for GEOSgcm Benchmark
+
 This document outlines how to install GEOSgcm using Spack. 
 
 Note: in this example, we will be using the `gcc@14.2.0` compiler. This is being chosen
@@ -71,8 +73,8 @@ packages:
     compiler: [gcc@=14.2.0]
     providers:
       mpi: [openmpi]
-      blas: [openblas]
-      lapack: [openblas]
+      blas: [intel-oneapi-mkl]
+      lapack: [intel-oneapi-mkl]
   hdf5:
     variants: +fortran +szip +hl +threadsafe +mpi
   netcdf-c:
@@ -105,11 +107,11 @@ In this example, we are telling it we want:
 
 * GNU Fortran as our Fortran compiler
 * Open MPI as our MPI stack
-* OpenBlas as our BLAS and LAPACK stack
+* Intel MKL as our BLAS and LAPACK stack
 
 ##### Supported compilers and MPI stacks
 
-GEOSgcm is not required to use these specific compilers (and barely has a dependency, if any, on BLAS/LAPACK). We use GCC 14 here as a reliable default. GEOSgcm supports for Fortran compilers:
+GEOSgcm is not required to use these specific compilers. We use GCC 14 here as a reliable default. GEOSgcm supports for Fortran compilers:
 
 * GCC 13+
 * Intel Fortran Classic (`ifort`) 2021.6+
@@ -125,8 +127,35 @@ And MPI stacks that have been tested are:
 It's possible MVAPICH2 might also work, but issues have been seen when using it on Discover, 
 but time has not been invested to determine the actual issue.
 
-NOTE: GEOSgcm does not have a strong dependence on the C and C++ compiler, we mainly focus
+NOTE 1: This version of GEOSgcm has a *requirement* for Intel MKL for the BLAS and LAPACK. This
+is being worked on, but for now it is required.
+
+NOTE 2: GEOSgcm does not have a strong dependence on the C and C++ compiler, we mainly focus
 on Fortran compilers in our testing.
+
+##### Possible changes for Open MPI and SLURM
+
+Some testing with Open MPI as found that the following variants might be useful or even
+need for `packages.yaml` on systems using SLURM. For example using Open MPI 4.1:
+
+```yaml
+  openmpi:
+    require:
+    - "@4.1.8"
+    - "%gcc@14.2.0"
+    buildable: True
+    variants: +legacylaunchers +internal-hwloc +internal-libevent +internal-pmix schedulers=slurm fabrics=ucx
+  slurm:
+    buildable: False
+    externals:
+    - spec: slurm@23.11.10
+      prefix: /usr
+  ucx:
+    variants: "+thread_multiple +cma +rc +ud +dc +mlx5_dv +ib_hw_tm +dm"
+```
+
+NOTE: You will probably want to change the SLURM external spec to match the version
+of SLURM on your system.
 
 ### repos.yaml
 
@@ -215,6 +244,12 @@ _**NEED A LINK HERE**_
 
 ### Creating an experiment
 
+First, change to the install directory of GEOSgcm:
+
+```bash
+cd $(spack location -i geosgcm %gcc@14.2.0)/bin
+```
+
 We will be setting up an experiment using the `create_expt.py` script in HugeBCs.
 
 In the following example, the name of the experiment will be `test-c1440`:
@@ -222,7 +257,7 @@ In the following example, the name of the experiment will be `test-c1440`:
 ```bash
 /path/to/HugeBCs-GitV12/scripts/create_expt.py test-c1440 \
    --expdir /path/to/experiment/directory \
-   --horz c1440 --vert 181 \
+   --horz c1440 --vert 181 --heartbeat 300 \
    --ocean CS --landbcs NL3 --emission OPS --nooserver
 ```
 
@@ -230,6 +265,7 @@ This sets up the experiment in the directory `/path/to/experiment/directory/test
 
 * `--horz c1440`: use c1440 horizontal resolution
 * `--vert 181`: use 181 vertical levels
+* `--heartbeat 300`: set the heartbeat to 300 seconds
 * `--ocean CS`: use the cubed-sphere ocean
 * `--landbcs NL3`: use the NL3 land boundary conditions
 * `--emission OPS`: use the OPS emissions
@@ -245,14 +281,11 @@ cd /path/to/experiment/directory/test-c1440
 
 And now we will use the `makeoneday.bash` script to set up the experiment:
 ```bash
-/path/to/HugeBCs-GitV12/scripts/makeoneday.bash link noext nohis nocheck 10dy
+/path/to/HugeBCs-GitV12/scripts/makeoneday.bash v12bench 10dy
 ```
 This tells the experiment to:
 
-* `link`: link the restarts in the `scratch/` directory
-* `noext`: do not use ExtData2G
-* `nohis`: do not output history files
-* `nocheck`: do not checkpoint the model
+* `v12bench`: use the v12 benchmark settings
 * `10dy`: run for 10 days
 
 ### Running the experiment
@@ -264,8 +297,29 @@ you'd do:
 sbatch gcm_run.j
 ```
 
-But, you might need to edit the top of the script
+But, you *will* need to edit the top of the script
+to have it know about the spack environment and perhaps 
 to get the correct `#SBATCH` pragmas.
+
+#### Updates for Spack (required)
+
+By default, the `gcm_run.j` script will not know about the spack environment. You need to add
+the following lines to the top of the script:
+
+```bash
+limit stacksize unlimited
+limit coredumpsize 0
+
+source /path/to/spack/share/spack/setup-env.csh
+spack load geosgcm %gcc@14.2.0
+```
+
+where the latter two lines are the ones you need to add. Note: 
+`gcm_run.j` is a csh script, so you need to source the `setup-env.csh`
+file (even if your working shell is bash).
+
+This will ensure that the `geosgcm` package is loaded and the
+libraries, etc. are found.
 
 #### Changing the number of cores used
 
