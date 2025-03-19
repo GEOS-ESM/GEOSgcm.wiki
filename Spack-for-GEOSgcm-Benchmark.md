@@ -281,10 +281,11 @@ cd /path/to/experiment/directory/test-c1440
 
 And now we will use the `makeoneday.bash` script to set up the experiment:
 ```bash
-/path/to/HugeBCs-GitV12/scripts/makeoneday.bash v12bench 10dy
+/path/to/HugeBCs-GitV12/scripts/makeoneday.bash link v12bench 10dy
 ```
 This tells the experiment to:
 
+* `link`: link restarts into the `scratch/` directory
 * `v12bench`: use the v12 benchmark settings
 * `10dy`: run for 10 days
 
