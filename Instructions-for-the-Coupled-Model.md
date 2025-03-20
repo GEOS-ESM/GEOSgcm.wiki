@@ -10,7 +10,7 @@ We provide a summary of the build process:
     Its obvious that we are building a _set_ version, i.e., `v11.7.1` 
     (released on Nov 18, 20222) which will facilitate reproducibility.
 4. `cd GEOSgcm/`
-5. `parallel_build.csh`
+5. `parallel_build.csh -mil`
 
 **Check if the build was successful**
 
