@@ -8,7 +8,7 @@ We provide a summary of the build process:
 3. `git clone -b v11.7.1 git@github.com:GEOS-ESM/GEOSgcm.git`
     See [here for full details.](https://github.com/GEOS-ESM/GEOSgcm)
     Its obvious that we are building a _set_ version, i.e., `v11.7.1` 
-    (released on Nov 18, 20222) which will facilitate reproducibility.
+    (released on  March 17, 2025) which will facilitate reproducibility.
 4. `cd GEOSgcm/`
 5. `parallel_build.csh -mil`
 
