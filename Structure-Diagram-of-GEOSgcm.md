@@ -4,6 +4,10 @@ Below is a structure diagram of GEOSgcm starting from the CAP. Any box with the 
 
 means you are in a new repository.
 
+Any box in a pinkish hue means it is a Community Shared Component:
+
+![Screenshot 2025-04-03 at 10 01 19 AM](https://github.com/user-attachments/assets/032f049f-5a8f-4cf7-9193-7a2b45ff8d81)
+
 ```mermaid
 flowchart LR
 
