@@ -75,7 +75,6 @@ style hemco fill:#e69ccd
 style geoschem fill:#e69ccd
 style GOCART fill:#e69ccd
 style GMI fill:#e69ccd
-style CARMA fill:#e69ccd
 style MOM5 fill:#e69ccd
 style MOM6 fill:#e69ccd
 style CICE4 fill:#e69ccd
