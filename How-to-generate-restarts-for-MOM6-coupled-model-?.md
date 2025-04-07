@@ -129,7 +129,10 @@ slurm_pbs:
 
 ## 4 Copy the Restart Files in the Experiment Directory
 Once all (atmosphere and sea ice) restarts have been generated, copy them to the experiment location and [run](https://github.com/GEOS-ESM/GEOSgcm/wiki/Instructions-for-the-Coupled-Model#how-to-run). 
-If MOM6 ocean is starting from climatology, use [this](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml). Otherwise provide restarts and again, follow instructions provided [here](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml) to properly configure.
+- If MOM6 ocean is starting from climatology, use [this](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml). 
+- If wanting to initialize MOM6 Temp/Salt from other datasets (e.g., ORAS5, UFS replay, GEOS S2S), use the tools from this [repo](https://github.com/gmao-cda/geos_tools) and follow this [notebook](https://github.com/gmao-cda/geos_tools/blob/main/notebooks/Example_init_geos_mom6.ipynb) to generate temp/salt files can be digested by MOM6.
+- Otherwise provide restarts and again, follow instructions provided [here](https://github.com/GEOS-ESM/GEOSgcm/wiki/Sample-free-running-MOM6-coupled-model-configuration-files#inputnml) to properly configure.
+
 
 **Other [MOM6 restart](https://github.com/GEOS-ESM/GEOSgcm/wiki/Coupled-model-configurations-(GEOS-MOM6)) options**
 
