@@ -1,0 +1,1 @@
+The GEOSgcm has a *limited* capability for running GEOSgcm under Docker. Below we detail an example on how to run.
