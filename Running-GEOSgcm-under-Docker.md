@@ -27,6 +27,15 @@ docker run --rm -i -t --shm-size=4g ghcr.io/geos-esm/geosgcm:11.7.1-ifort bash
 
 This will give you a bash shell inside the container. 
 
+### Running the Docker image on Arm Macs
+
+The GEOSgcm image was built on x86 chips. If you are running on an Arm Mac, you
+will need to run the image with `--platform linux/amd64`:
+
+```bash
+docker run --rm -i -t --shm-size=4g --platform linux/amd64 ghcr.io/geos-esm/geosgcm:11.7.1-ifort bash
+```
+
 ## Creating an experiment
 
 We recommend using the `create_expt.py` helper script to create an experiment.
