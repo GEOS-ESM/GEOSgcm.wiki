@@ -90,4 +90,4 @@ CPU times: user 20.6 s, sys: 444 ms, total: 21 s
 Wall time: 21.2 s
 ```
 
-UXarray estimates a roughly 20x performance penalty for using `split` so use with caution.
+UXarray estimates a roughly 10-20x performance penalty for using `split` so use with caution.
