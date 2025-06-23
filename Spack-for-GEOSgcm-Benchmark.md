@@ -249,7 +249,7 @@ for `gcc`
 You can now install GEOSgcm with:
 
 ```bash
-spack install geosgcm@12.0.0-rc1 %gcc@14.2.0
+spack install geosgcm@12.0.0-rc.2 %gcc@14.2.0
 ```
 
 On a test install, this built about 150 packages.
