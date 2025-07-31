@@ -193,15 +193,17 @@ git clone https://github.com/GMAO-SI-Team/geosesm-spack.git
 Now, assuming that was in the home directory, you can add it to your
 `repos.yaml` file with:
 ```bash
-spack repo add $HOME/geosesm-spack
+spack repo add $HOME/geosesm-spack/spack_repo/geosesm
 ```
 
 This should result in a `repos.yaml` file that looks like:
 
 ```yaml
 repos:
-- /home/ubuntu/geosesm-spack
+- /home/ubuntu/geosesm-spack/spack_repo/geosesm
 ```
+
+where, of course, the path for your `$HOME` might be different.
 
 #### Updating geosesm-spack
 
