@@ -394,6 +394,16 @@ you choose.
 
 Regardless of the cloning method you use, you will get the directory `GEOSgcm/`.
 
+##### Use SSH instead of HTTPS
+
+The use of SSH to access Github is usually much simpler. But, often users will grab https URLs for repositories. Our advice is to run:
+
+```
+git config --global url."git@github.com:".insteadOf https://github.com/
+```
+
+This command updates your "global" `~/.gitconfig` file to tell git that every time an https URL is passed, treat it as an ssh URL.
+
 ### 3.3 Building the Code
 
 To build the model, you need to first go to the `GEOSgcm/` directory:
