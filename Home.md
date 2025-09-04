@@ -364,7 +364,23 @@ Then in either case, run this:
 ssh-add
 ```
 
-which should fix the issue.
+which should fix the issue. But if not...
+
+##### SSH Setup for GitHub at NAS
+
+Sometimes, SSH access to GitHub can be problematic. The recommended setup for Github in `~/.ssh/config` is:
+```ssh
+Host github.com
+   ForwardX11 no
+   IdentityFile ~/.ssh/your_key
+   IdentitiesOnly yes
+```
+
+where `your_key` is the private key that is the mate of the public key you uploaded at GitHub. So if you uploaded `id_rsa.pub` then you'd do:
+```ssh
+   IdentityFile ~/.ssh/id_rsa
+```
+Note: No `.pub`.
 
 #### HTTPS
 
