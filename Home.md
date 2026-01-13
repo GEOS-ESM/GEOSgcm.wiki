@@ -588,3 +588,6 @@ or coupled atmosphere/ocean mode:
 * [Instructions for the Coupled Model](Instructions-for-the-Coupled-Model)
 * [Sample free running MOM6 configuration files](Sample-free-running-MOM6-coupled-model-configuration-files)
 
+We also have instructions to help setup an experiment page on the GMAO intranet:
+
+* [Setting up to create an experiment page on GMAO Intranet](Setting-up-to-create-an-experiment-page-on-GMAO-Intranet)
