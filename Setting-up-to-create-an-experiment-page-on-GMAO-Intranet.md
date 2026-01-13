@@ -1,5 +1,3 @@
-# Creating an Experiment on the GMAO Intranet
-
 This page documents the procedure for creating and publishing an experiment on the GMAO Intranet. It is intended as a long-lived reference for GMAO developers running GEOS experiments on NASA HPC systems.
 
 This page describes the steps required to create an experiment on the GMAO Intranet.
