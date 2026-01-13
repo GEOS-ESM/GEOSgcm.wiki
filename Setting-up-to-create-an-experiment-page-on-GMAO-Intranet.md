@@ -6,6 +6,20 @@ This page describes the steps required to create an experiment on the GMAO Intra
 > For clarity, this page refers only to **`polar`**, but nearly all steps also apply to **`train`**.
 > Any differences will be explicitly noted.
 
+## Quick links
+
+- [1. Get an account on polar](#1-get-an-account-on-polar)
+- [2. Passwordless SSH (discover → polar)](#2-set-up-passwordless-ssh-discover--polar)
+- [3. CVSACL access on polar](#3-set-up-cvsacl-access-on-polar)
+  - [Upload SSH key to NCCS](#upload-an-ssh-key-to-nccs)
+  - [Edit ~/.ssh/config](#edit-sshconfig)
+- [4. Create a CVSACL tunnel](#4-create-a-cvsacl-tunnel)
+- [5. Create an experiment](#5-create-an-experiment)
+  - [Common makexp errors](#common-errors-during-makexp)
+- [6. Move plots to polar](#6-move-plots-to-polar)
+
+---
+
 ## 1. Get an account on polar
 
 The first step is to obtain an account on `polar`.
