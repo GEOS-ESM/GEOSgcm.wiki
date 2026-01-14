@@ -124,15 +124,38 @@ fi
 umask 0022
 ulimit -s unlimited
 
+# We need to detect what OS we are on. Again.
+# Most is on TOSS4 now, but new nodes are on TOSS5.
+# We will use grep VERSION_ID /etc/os-release | cut -d= -f2 | cut -d. -f1 | sed 's/"//g' to find out
+# where 8 means TOSS4 and 9 means TOSS5
+
+OS_VERSION_ID=$(grep VERSION_ID /etc/os-release | cut -d= -f2 | cut -d. -f1 | sed 's/"//g')
+if [ "$OS_VERSION_ID" == "8" ]; then
+   export TOSS_VERSION="TOSS4"
+   TEXINFO_PATH=${HOME}/TOSS4-Utils/texinfo-6.8/bin
+elif [ "$OS_VERSION_ID" == "9" ]; then
+   export TOSS_VERSION="TOSS5"
+else
+   export TOSS_VERSION="UNKNOWN"
+fi
+
 # Run things in this if-block only if we're in an interactive shell
 if [[ $- == *i* ]]
 then
 
    # Only put module use or other module commands here
+   # We need to handle modules differently on TOSS4 vs TOSS5
+   if [ "$TOSS_VERSION" == "TOSS4" ]; then
+      module use -a /nobackup/gmao_SIteam/modulefiles
 
-   module use -a /nobackup/gmao_SIteam/modulefiles
-   module load GEOSenv
+      module purge
+      module load GEOSenv
+   elif [ "$TOSS_VERSION" == "TOSS5" ]; then
+      module use -a /nobackup/gmao_SIteam/modulefiles-TOSS5
 
+      module purge
+      module load GEOSenv
+   fi
    # Add any other things you want with interactive shells here
 
 fi
@@ -196,18 +219,42 @@ endif
 umask 0022
 limit stacksize unlimited
 
+# We need to detect what OS we are on. Again.
+# Most is on TOSS4 now, but new nodes are on TOSS5.
+# We will use grep VERSION_ID /etc/os-release | cut -d= -f2 | cut -d. -f1 | sed 's/"//g' to find out
+# where 8 means TOSS4 and 9 means TOSS5
+
+set OS_VERSION_ID=`grep VERSION_ID /etc/os-release | cut -d= -f2 | cut -d. -f1 | sed 's/"//g'`
+if ( "$OS_VERSION_ID" == "8" ) then
+   setenv TOSS_VERSION TOSS4
+else if ( "$OS_VERSION_ID" == "9" ) then
+   setenv TOSS_VERSION TOSS5
+else
+   setenv TOSS_VERSION unknown
+endif
+
 # Run things in this if-block only if we are in an interactive shell
 if ($?prompt) then
 
-   # Only put module use or other module commands here
+  # We need to handle modules differently based on TOSS version
+  if ( "$TOSS_VERSION" == "TOSS4" ) then
+     module use -a /nobackup/gmao_SIteam/modulefiles
+     module use -a /u/scicon/tools/modulefiles
 
-   module use -a /nobackup/gmao_SIteam/modulefiles
-   module load GEOSenv
+     module purge
+     module load GEOSenv
+  else if ( "$TOSS_VERSION" == "TOSS5" ) then
+     module use -a /nobackup/gmao_SIteam/modulefiles-TOSS5
+
+     module purge
+     module load GEOSenv
+  endif
 
    # Add any other things you want with interactive shells here
 
 endif
 ```
+
 
 </details>
 
