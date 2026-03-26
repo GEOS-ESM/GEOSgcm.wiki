@@ -415,15 +415,21 @@ which should fix the issue. But if not...
 
 ##### SSH Setup for GitHub at NAS
 
-Sometimes, SSH access to GitHub can be problematic. The recommended setup for Github in `~/.ssh/config` is:
+Sometimes, SSH access to GitHub can be problematic at NAS due to strict FIPS settings. You might see:
+```
+sshkey_read: Ed25519 keys are not allowed in FIPS mode
+fatal: couldn't find remote ref origin/feature/my-branch
+```
+
+The recommended setup for Github with NAS is to make an RSA key and then in `~/.ssh/config`:
 ```ssh
 Host github.com
    ForwardX11 no
-   IdentityFile ~/.ssh/your_key
+   IdentityFile ~/.ssh/id_rsa
    IdentitiesOnly yes
 ```
 
-where `your_key` is the private key that is the mate of the public key you uploaded at GitHub. So if you uploaded `id_rsa.pub` then you'd do:
+where `id_rsa` is the private key that is the mate of the public key you uploaded at GitHub. So if you uploaded `id_rsa.pub` then you'd do:
 ```ssh
    IdentityFile ~/.ssh/id_rsa
 ```
